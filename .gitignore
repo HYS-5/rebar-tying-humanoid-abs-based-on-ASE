@@ -6,3 +6,10 @@ __pycache__/
 output/
 log/
 nn/
+# --- rebar-tying project ---
+*_validation_log/
+*_monitoring_log/
+wandb/
+checkpoints/
+*.pth
+.ipynb_checkpoints/

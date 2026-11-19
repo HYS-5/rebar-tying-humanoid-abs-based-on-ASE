@@ -30,8 +30,8 @@ construction_abs/
   cfg/training_cfg/           Training configs
   env_assets/                 Rebar cages, slab grids and site models (URDF)
   motions/                    Lab motion clips (.npy) and dataset lists (.yaml)
-  checkpoints/                Place downloaded trained models here (not tracked by git)
-  ABS_output/                 Logs written by validation and ABS runs (not tracked by git)
+  training_output/            Trained models used in the paper (only the checkpoints used below)
+  ABS_output/                 Logs written by validation and ABS runs (folders kept, log files not tracked)
 LICENSE.txt  CONTRIBUTIONS.md  CITATION.cff  requirements.txt
 ```
 
@@ -40,15 +40,18 @@ LICENSE.txt  CONTRIBUTIONS.md  CITATION.cff  requirements.txt
 
 ## Trained models
 
-| File | Training stage | Used as starting point for |
-|---|---|---|
-| `0513_Getup_training_from_0420_100000.pth` | Low-level controller (motion skills) | Every task step (`--llc_checkpoint`) |
-| `_0824_rebar_tying_wall.pth` | Wall, Step 1 (final) | — |
-| `_0824_rebar_tying_wall_13000.pth` | Wall, Step 1 (iteration 13,000) | Wall Step 2 |
-| `_0824_rebar_tying_wall_3000.pth` | Wall, Step 1 (iteration 3,000) | Slab Step 1 |
-| `_0902_continuous_rebar_tying_wall.pth` | Wall, Step 2 (final) | Wall validation and demo |
-| `step1_rebar_tying_slab_0913_10000.pth` | Slab, Step 1 (iteration 10,000) | Slab Step 2 |
-| `_1021_continuous_rebar_tying_slab.pth` | Slab, Step 2 (final) | Slab validation and ABS case study |
+The trained models used in the paper are included in `construction_abs/training_output/`, one folder per training run. Only the checkpoints used in the commands below are included.
+
+| Run folder | File (in `nn/`) | Training stage | Used as starting point for |
+|---|---|---|---|
+| `Turning_getup_training_0420_20-14-56-59` | `Turning_getup_training_0420_30000.pth` | Low-level controller, part 1a | Low-level controller, part 1b |
+| `0513_Getup_training_from_0420_13-12-26-26` | `0513_Getup_training_from_0420_100000.pth` | Low-level controller (motion skills) | Every task step (`--llc_checkpoint`) |
+| `_0824_rebar_tying_wall_25-14-38-50` | `_0824_rebar_tying_wall.pth` | Wall, Step 1 (final) | — |
+| `_0824_rebar_tying_wall_25-14-38-50` | `_0824_rebar_tying_wall_13000.pth` | Wall, Step 1 (iteration 13,000) | Wall Step 2 |
+| `_0824_rebar_tying_wall_25-14-38-50` | `_0824_rebar_tying_wall_3000.pth` | Wall, Step 1 (iteration 3,000) | Slab Step 1 |
+| `_0902_continuous_rebar_tying_wall_02-14-12-06` | `_0902_continuous_rebar_tying_wall.pth` | Wall, Step 2 (final) | Wall validation and demo |
+| `step1_rebar_tying_slab_0913_14-13-41-24` | `step1_rebar_tying_slab_0913_10000.pth` | Slab, Step 1 (iteration 10,000) | Slab Step 2 |
+| `_1021_continuous_rebar_tying_slab_21-17-13-48` | `_1021_continuous_rebar_tying_slab.pth` | Slab, Step 2 (final) | Slab validation and ABS case study |
 
 ## Training workflow
 
@@ -61,17 +64,16 @@ Low-level controller (motion skills from lab data)
 To keep the commands short, set these variables once in your terminal:
 
 ```bash
-CKPT=construction_abs/checkpoints
+OUT=construction_abs/training_output
 MOTIONS=construction_abs/motions/retarget_npy_30fps_clips
 ENV_CFG=construction_abs/cfg/env_cfg
 TRAIN_CFG=construction_abs/cfg/training_cfg
-LLC=$CKPT/0513_Getup_training_from_0420_100000.pth
-OUT=construction_abs/training_output
+LLC=$OUT/0513_Getup_training_from_0420_13-12-26-26/nn/0513_Getup_training_from_0420_100000.pth
 ```
 
 > Some file names contain brackets, such as `[20260204]humanoid_ase_getup.yaml` and `1_1_1_R(10~150).npy`. Keep the quotes shown below, otherwise the terminal will report a syntax error.
 
-Training runs save checkpoints to `construction_abs/training_output/<experiment>_<timestamp>/nn/`. To continue from your own run instead of a downloaded model, replace the `--checkpoint` path with your file.
+Training runs save checkpoints to `construction_abs/training_output/<experiment>_<timestamp>/nn/`. A new run gets a new timestamp, so to continue from your own run instead of the included model, replace the `--checkpoint` path with your file.
 
 ### 1. Low-level controller (motion skills)
 
@@ -95,7 +97,7 @@ python ase/run.py --task HumanoidAMPGetup \
   --motion_file $MOTIONS/_dataset_0513.yaml \
   --output_path $OUT --headless \
   --experiment 0513_Getup_training_from_0420 \
-  --checkpoint <path to Turning_getup_training_0420_30000.pth from step 1a> \
+  --checkpoint $OUT/Turning_getup_training_0420_20-14-56-59/nn/Turning_getup_training_0420_30000.pth \
   --resume 30000
 ```
 
@@ -127,7 +129,7 @@ python ase/run.py --test --task rebar_tying_wall_step1 --num_envs 1 \
   --cfg_train $TRAIN_CFG/hrl_humanoid_0618.yaml \
   --motion_file $MOTIONS/_dataset_0619_for_task.yaml \
   --llc_checkpoint $LLC \
-  --checkpoint $CKPT/_0824_rebar_tying_wall.pth
+  --checkpoint $OUT/_0824_rebar_tying_wall_25-14-38-50/nn/_0824_rebar_tying_wall.pth
 ```
 
 **Step 2: tie a sequence of nodes** (starts from Wall Step 1, iteration 13,000)
@@ -138,7 +140,7 @@ python ase/run.py --task rebar_tying_wall_step2 \
   --cfg_train $TRAIN_CFG/hrl_humanoid_0618.yaml \
   --motion_file "$MOTIONS/1_1_1_R(10~150).npy" \
   --llc_checkpoint $LLC \
-  --checkpoint $CKPT/_0824_rebar_tying_wall_13000.pth --resume 1 \
+  --checkpoint $OUT/_0824_rebar_tying_wall_25-14-38-50/nn/_0824_rebar_tying_wall_13000.pth --resume 1 \
   --output_path $OUT --headless
 ```
 Test:
@@ -148,7 +150,7 @@ python ase/run.py --test --task rebar_tying_wall_step2 --num_envs 2 \
   --cfg_train $TRAIN_CFG/hrl_humanoid_0618.yaml \
   --motion_file $MOTIONS/_dataset_0619_for_task.yaml \
   --llc_checkpoint $LLC \
-  --checkpoint $CKPT/_0902_continuous_rebar_tying_wall.pth
+  --checkpoint $OUT/_0902_continuous_rebar_tying_wall_02-14-12-06/nn/_0902_continuous_rebar_tying_wall.pth
 ```
 
 ### 3. Slab rebar tying
@@ -161,7 +163,7 @@ python ase/run.py --task rebar_tying_slab_step1 \
   --cfg_train $TRAIN_CFG/hrl_humanoid_0618.yaml \
   --motion_file $MOTIONS/_dataset_0619_for_task.yaml \
   --llc_checkpoint $LLC \
-  --checkpoint $CKPT/_0824_rebar_tying_wall_3000.pth --resume 1 \
+  --checkpoint $OUT/_0824_rebar_tying_wall_25-14-38-50/nn/_0824_rebar_tying_wall_3000.pth --resume 1 \
   --output_path $OUT --headless
 ```
 
@@ -173,7 +175,7 @@ python ase/run.py --task rebar_tying_slab_step2 \
   --cfg_train $TRAIN_CFG/hrl_humanoid_0618.yaml \
   --motion_file "$MOTIONS/1_1_1_R(10~150).npy" \
   --llc_checkpoint $LLC \
-  --checkpoint $CKPT/step1_rebar_tying_slab_0913_10000.pth --resume 1 \
+  --checkpoint $OUT/step1_rebar_tying_slab_0913_14-13-41-24/nn/step1_rebar_tying_slab_0913_10000.pth --resume 1 \
   --output_path $OUT --headless
 ```
 
@@ -190,7 +192,7 @@ python ase/run.py --test --task rebar_tying_wall_step_validation --num_envs 1 \
   --cfg_train $TRAIN_CFG/hrl_humanoid_0618.yaml \
   --motion_file $MOTIONS/_dataset_0619_for_task.yaml \
   --llc_checkpoint $LLC \
-  --checkpoint $CKPT/_0902_continuous_rebar_tying_wall.pth
+  --checkpoint $OUT/_0902_continuous_rebar_tying_wall_02-14-12-06/nn/_0902_continuous_rebar_tying_wall.pth
 ```
 
 **Wall demo (health and safety scenario):**
@@ -200,7 +202,7 @@ python ase/run.py --test --task rebar_tying_wall_demo --num_envs 1 \
   --cfg_train $TRAIN_CFG/hrl_humanoid_0618.yaml \
   --motion_file $MOTIONS/_dataset_0619_for_task.yaml \
   --llc_checkpoint $LLC \
-  --checkpoint $CKPT/_0902_continuous_rebar_tying_wall.pth --headless
+  --checkpoint $OUT/_0902_continuous_rebar_tying_wall_02-14-12-06/nn/_0902_continuous_rebar_tying_wall.pth --headless
 ```
 
 **Slab validation:**
@@ -210,7 +212,7 @@ python ase/run.py --test --task rebar_tying_slab_casestudy_validation --num_envs
   --cfg_train $TRAIN_CFG/hrl_humanoid_0618.yaml \
   --motion_file $MOTIONS/_dataset_0619_for_task.yaml \
   --llc_checkpoint $LLC \
-  --checkpoint $CKPT/_1021_continuous_rebar_tying_slab.pth
+  --checkpoint $OUT/_1021_continuous_rebar_tying_slab_21-17-13-48/nn/_1021_continuous_rebar_tying_slab.pth
 ```
 
 **Slab ABS case study:**
@@ -220,7 +222,7 @@ python ase/run.py --test --task rebar_tying_slab_casestudy_multi_abs --num_envs 
   --cfg_train $TRAIN_CFG/hrl_humanoid_0618.yaml \
   --motion_file $MOTIONS/_dataset_0619_for_task.yaml \
   --llc_checkpoint $LLC \
-  --checkpoint $CKPT/_1021_continuous_rebar_tying_slab.pth
+  --checkpoint $OUT/_1021_continuous_rebar_tying_slab_21-17-13-48/nn/_1021_continuous_rebar_tying_slab.pth
 ```
 
 ---

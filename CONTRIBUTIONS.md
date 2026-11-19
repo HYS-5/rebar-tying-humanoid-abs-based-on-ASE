@@ -68,6 +68,14 @@ Adapted from ASE's config files.
 Locomotion and rebar-tying clips recorded in our lab, retargeted to the ASE humanoid at 30 fps, plus the dataset lists (`.yaml`) used for training. See the *Motion data* section of the README.
 <!-- TODO: credit the source of 69_17_* and 69_19_* if they are not lab recordings -->
 
+### Trained models: `construction_abs/training_output/`
+
+The eight checkpoints (`.pth`) used in the README commands: the low-level controller and the wall and slab task policies. Other training outputs are not included.
+
+### Output folders: `construction_abs/ABS_output/`
+
+Empty folders (kept with `.gitkeep` files) where the validation and ABS environments write their logs.
+
 ### Project files
 
 `README.md`, `CONTRIBUTIONS.md`, `CITATION.cff`, `construction_abs/**/README.md`.

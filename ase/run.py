@@ -1,4 +1,8 @@
 import os
+# Added for the rebar-tying project: make the repository root importable,
+import os, sys
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
 
 from utils.config import set_np_formatting, set_seed, get_args, parse_sim_params, load_cfg
 from utils.parse_task import parse_task
@@ -27,6 +31,7 @@ from learning import hrl_agent
 from learning import hrl_players
 from learning import hrl_models
 from learning import hrl_network_builder
+
 
 args = None
 cfg = None

@@ -9,6 +9,18 @@ from env.tasks.humanoid_perturb import HumanoidPerturb
 from env.tasks.humanoid_view_motion import HumanoidViewMotion
 from env.tasks.vec_task_wrappers import VecTaskPythonWrapper
 
+# wall node tying
+from construction_abs.envs.rebar_tying_wall_step1 import rebar_tying_wall_step1
+from construction_abs.envs.rebar_tying_wall_step2 import rebar_tying_wall_step2
+from construction_abs.envs.rebar_tying_wall_step2_0903_demo_health_safety import rebar_tying_wall_demo
+from construction_abs.envs.rebar_tying_wall_step2_1022_validation import rebar_tying_wall_step_validation
+
+# slab node tying
+from construction_abs.envs.rebar_tying_slab_step1 import rebar_tying_slab_step1
+from construction_abs.envs.rebar_tying_slab_step2 import rebar_tying_slab_step2
+from construction_abs.envs.rebar_tying_slab_casestudy_multi_abs import rebar_tying_slab_casestudy_multi_abs
+from construction_abs.envs.rebar_tying_slab_case_study_1022_validation import rebar_tying_slab_casestudy_validation
+
 from isaacgym import rlgpu
 
 import json

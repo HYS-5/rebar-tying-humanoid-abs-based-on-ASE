@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the paper below and ASE, which this work is built on."
+title: "Humanoid Rebar-Tying Agents for Construction Agent-Based Simulation"
+type: software
+repository-code: "https://github.com/HYS-5/rebar-tying-humanoid-abs"
+license-url: "https://github.com/HYS-5/rebar-tying-humanoid-abs/blob/main/LICENSE.txt"
+authors:
+  # TODO: replace with the paper's authors, in order
+  - family-names: "TODO"
+    given-names: "TODO"
+    affiliation: "Concordia University"
+preferred-citation:
+  type: article
+  title: "TODO: paper title"
+  authors:
+    # TODO: same authors as above
+    - family-names: "TODO"
+      given-names: "TODO"
+  journal: "TODO: journal name"
+  year: 2026
+references:
+  - type: article
+    title: "ASE: Large-scale Reusable Adversarial Skill Embeddings for Physically Simulated Characters"
+    authors:
+      - family-names: "Peng"
+        given-names: "Xue Bin"
+      - family-names: "Guo"
+        given-names: "Yunrong"
+      - family-names: "Halper"
+        given-names: "Lina"
+      - family-names: "Levine"
+        given-names: "Sergey"
+      - family-names: "Fidler"
+        given-names: "Sanja"
+    journal: "ACM Transactions on Graphics"
+    volume: 41
+    issue: 4
+    year: 2022
+    doi: "10.1145/3528223.3530110"

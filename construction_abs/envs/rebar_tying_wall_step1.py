@@ -1,0 +1,1408 @@
+import random
+import torch
+from numpy.distutils.fcompiler import none
+
+import env.tasks.humanoid as humanoid
+import env.tasks.humanoid_amp as humanoid_amp
+import env.tasks.humanoid_amp_task as humanoid_amp_task
+from utils import torch_utils
+
+from isaacgym import gymapi
+from isaacgym import gymtorch
+from isaacgym.torch_utils import *
+
+#new
+import xml.etree.ElementTree as ET
+import os
+import math
+
+
+class rebar_tying_wall_step1(humanoid_amp_task.HumanoidAMPTask):
+    def __init__(self, cfg, sim_params, physics_engine, device_type, device_id, headless):
+        self.debug= cfg['args'].test
+        self._tar_speed = cfg["env"]["tarSpeed"]
+        self._tar_dist_max = cfg["env"]["tarDistMax"]
+        self._tar_height_min = cfg["env"]["tarHeightMin"]
+        self._tar_height_max = cfg["env"]["tarHeightMax"]
+
+
+        self.obstacle_urdf_dirs=[
+            "construction_abs/env_assets/rebar_cage_2/H800_W2100_D210_m10_h200_v300.urdf",
+            "construction_abs/env_assets/rebar_cage_2/H1000_W2100_D210_m10_h200_v300.urdf",
+            "construction_abs/env_assets/rebar_cage_2/H1000_W2100_D210_m10_h250_v300.urdf"
+        ]
+
+
+        self.num_obstacle= len(self.obstacle_urdf_dirs)
+        self._obstacle_actor_ids=[]
+        # ray parameters before env_init
+        self._ray_num_rays_per_layer = 24
+        self._ray_max_dist = 10.0
+        # self._ray_height_offsets= torch.tensor([-0.5, 0.0, 0.5], device=self.device, dtype=torch.float)
+        self._ray_height_offsets = [-0.5, 0, 0.5]
+
+        self.active_random_height=0.2 #<=0 not activate
+        self.max_height_considered = 1.0
+        self.min_height_considered = 0.5
+
+        super().__init__(cfg=cfg,
+                         sim_params=sim_params,
+                         physics_engine=physics_engine,
+                         device_type=device_type,
+                         device_id=device_id,
+                         headless=headless)
+
+        self._tar_change_steps = torch.zeros([self.num_envs], device=self.device, dtype=torch.int64)
+        self._tar_pos = torch.zeros([self.num_envs, 3], device=self.device, dtype=torch.float)
+        self._tar_rot = torch.zeros([self.num_envs,  4], device=self.device, dtype=torch.float)
+
+        self._tar_progress = torch.zeros([self.num_envs],device=self.device,dtype=torch.float)
+        self.task_duration = 3.0 #second
+        self.task_reach_dist = 0.15
+        self._task_on_work= torch.zeros((self.num_envs,),device=self.device, dtype=torch.bool)
+
+        self._near_prob = 0 #0.5 #probability of generating task far or near
+        self._center_near_task_prob = 0.5
+        self._back_prob = 0. #probability of generating task on the back for far tasks
+
+        reach_body_name = cfg["env"]["reachBodyName"]
+
+        #todo: [hys|o] defining the rbody part name from conf file and get the unique id from the simulator
+        # in our case, it is "left_hand" "right_hand" as a list
+        # we have update the self.__build_reach_body_id_tensor to meed the need
+        self._reach_body_id = self._build_reach_body_id_tensor(self.envs[0], self.humanoid_handles[0], reach_body_name)
+
+        for env_id, env_ptr in enumerate(self.envs):
+            self._disable_reach_body_obstacle_collision(env_id, env_ptr)
+
+        """
+        self._tar_pos_stack = torch.zeros([self.num_envs,self._reach_body_id.__len__(),3],
+                                          device=self.device, dtype=torch.float)
+        """
+
+        #todo: the followings are new parameters [x]
+        # add previous root pos
+        self._prev_root_pos = torch.zeros([self.num_envs, 3], device=self.device, dtype=torch.float)
+
+
+        # Initialize Ray tensors
+        self._ray_height_offsets= torch.tensor(self._ray_height_offsets, device=self.device, dtype=torch.float)
+
+        # Initialize obstacle tensors
+        """
+        self._obstacle_center_pos = torch.zeros([self.num_envs, 2], device=self.device, dtype=torch.float)
+        self.obstacle_offset = torch.zeros([self.num_envs, self.num_obstacle, 2], device=self.device, dtype=torch.float)
+        self.obstacle_quat = torch.zeros([self.num_envs, self.num_obstacle, 4], device=self.device, dtype=torch.float)
+        self._build_obstacle_state_tensors()
+        """
+        # Initialize obstacle tensors
+        self._obstacle_center_pos = torch.zeros([self.num_envs, self.num_obstacle, 2], device=self.device,
+                                                dtype=torch.float)
+        self._obstacle_active_mask = torch.zeros([self.num_envs, self.num_obstacle], device=self.device,
+                                                 dtype=torch.bool)
+        self._obstacle_active_idx = torch.zeros([self.num_envs], device=self.device, dtype=torch.long)
+        self._obstacle_park_z = -50.0  # deep underground, out of reach of any ray/collision
+
+        self.obstacle_offset = torch.zeros([self.num_envs, self.num_obstacle, 2], device=self.device, dtype=torch.float)
+        self.obstacle_quat = torch.zeros([self.num_envs, self.num_obstacle, 4], device=self.device, dtype=torch.float)
+        self._build_obstacle_state_tensors()
+
+        #define if it is headless
+        if (not self.headless):
+            self._build_marker_state_tensors()
+
+        return
+
+
+    #super functions
+    def post_physics_step(self):
+        super().post_physics_step()
+
+        # update objects in the simulation env
+        self._update_obstacle()
+
+        if (not self.headless):
+            self._update_marker()
+            to_update_ids = torch.cat([
+                self._marker_actor_ids,
+                self._obstacle_actor_ids
+            ])
+        else:
+            to_update_ids = self._obstacle_actor_ids
+
+        self.gym.set_actor_root_state_tensor_indexed(
+            self.sim, gymtorch.unwrap_tensor(self._root_states),
+            gymtorch.unwrap_tensor(to_update_ids), len(to_update_ids))
+
+        return
+
+    #todo: [hys|o] register the previous root pos in pre_physics_step
+    def pre_physics_step(self, actions):
+        super().pre_physics_step(actions)
+        self._prev_root_pos[:] = self._humanoid_root_states[..., 0:3]
+        return
+
+    #todo: [hys| x] observation size to be set [x]
+    def get_task_obs_size(self):
+        obs_size = 0
+        if (self._enable_task_obs):
+            #task_obs (from compute_location_observations3): local_tar_pos2 (2) + target_height (1) + tar_speed_2_root (2) + tar_progress_2d (1) = 6
+            #tar_orient_obs (from compute_target_orientation_obs): 2
+
+            obs_size = 6+2
+            obs_size += self._ray_num_rays_per_layer * len(self._ray_height_offsets)
+
+        return obs_size
+
+
+    def _create_envs(self, num_envs, spacing, num_per_row):
+        if (not self.headless):
+            self._marker_handles = []
+            self._load_marker_asset()
+
+        # for obstacles
+        self._obstacle_handles= [None]*num_envs
+        self.obstacle_number = self._load_obstacle_asset_urdf()
+
+        super()._create_envs(num_envs, spacing, num_per_row)
+        return
+
+    def _build_env(self, env_id, env_ptr, humanoid_asset):
+        super()._build_env(env_id, env_ptr, humanoid_asset)
+
+        if (not self.headless):
+            self._build_marker(env_id, env_ptr)
+
+        self._build_obstacle(env_id, env_ptr)
+        return
+
+    def _disable_reach_body_obstacle_collision(self, env_id, env_ptr):
+        IGNORE_BIT = 1  # any nonzero bit; shared value disables collision between the two
+
+        # ---- give the reach body's shape(s) the ignore bit ----
+        humanoid_handle = self.humanoid_handles[env_id]
+        shape_props = self.gym.get_actor_rigid_shape_properties(env_ptr, humanoid_handle)
+        body_shape_ranges = self.gym.get_actor_rigid_body_shape_indices(env_ptr, humanoid_handle)
+
+        for reach_id in self._reach_body_id:
+            rng = body_shape_ranges[reach_id]
+            for i in range(rng.start, rng.start + rng.count):
+                shape_props[i].filter = IGNORE_BIT
+
+        self.gym.set_actor_rigid_shape_properties(env_ptr, humanoid_handle, shape_props)
+
+        # ---- give the obstacle's own shape(s) the same ignore bit ----
+        for obstacle_handle in self._obstacle_handles[env_id]:
+            obs_shape_props = self.gym.get_actor_rigid_shape_properties(env_ptr, obstacle_handle)
+            for p in obs_shape_props:
+                p.filter = IGNORE_BIT
+            self.gym.set_actor_rigid_shape_properties(env_ptr, obstacle_handle, obs_shape_props)
+        return
+
+
+    #todo: [hys|o] this part is updated to create the list of body_id according to what is received from the argument
+    # cfg["env"]["reachBodyName"] is str
+    # or
+    # cfg["env"]["reachBodyName"] is a list of str
+    def _build_reach_body_id_tensor(self, env_ptr, actor_handle, body_name):
+        if type(body_name)==str:        #single stirng
+            print("single string")
+            body_id = self.gym.find_actor_rigid_body_handle(env_ptr, actor_handle, body_name)
+            assert(body_id != -1)
+            body_id = to_torch(body_id, device=self.device, dtype=torch.long)
+            print(f"get body_id: {body_id}| type: {type(body_id)}")
+            return [body_id]
+        else:   #multiple strings in a list
+            print("list")
+            body_id = []
+            for bd_name in body_name:
+                b_id = self.gym.find_actor_rigid_body_handle(env_ptr, actor_handle, bd_name)
+                assert(body_id != -1)
+                b_id=to_torch(b_id, device=self.device, dtype=torch.long)
+                body_id.append(b_id)
+            #body_id = to_torch(body_id, device=self.device, dtype=torch.long)
+            return body_id
+        """
+        body_id = self.gym.find_actor_rigid_body_handle(env_ptr, actor_handle, body_name)
+        assert(body_id != -1)
+        body_id = to_torch(body_id, device=self.device, dtype=torch.long)
+        return body_id
+        """
+
+    # ====================================Marker=====================================
+    def _load_marker_asset(self):
+        asset_root = "ase/data/assets/mjcf/"
+        asset_file = "location_marker.urdf"
+
+        asset_options = gymapi.AssetOptions()
+        asset_options.angular_damping = 0.01
+        asset_options.linear_damping = 0.01
+        asset_options.max_angular_velocity = 100.0
+        asset_options.density = 1.0
+        asset_options.fix_base_link = True
+        asset_options.default_dof_drive_mode = gymapi.DOF_MODE_NONE
+
+        self._marker_asset = self.gym.load_asset(self.sim, asset_root, asset_file, asset_options)
+
+        return
+
+    def _build_marker(self, env_id, env_ptr):
+        col_group = env_id
+        col_filter = 2
+        segmentation_id = 0
+
+        default_pose = gymapi.Transform()
+
+        marker_handle = self.gym.create_actor(env_ptr, self._marker_asset, default_pose, "marker", col_group, col_filter, segmentation_id)
+        self.gym.set_rigid_body_color(env_ptr, marker_handle, 0, gymapi.MESH_VISUAL, gymapi.Vec3(0.8, 0.0, 0.0))
+        self._marker_handles.append(marker_handle)
+
+        return
+
+    def _build_marker_state_tensors(self):
+        num_actors = self._root_states.shape[0] // self.num_envs
+        self._marker_states = self._root_states.view(self.num_envs, num_actors, self._root_states.shape[-1])[..., 1, :]
+        self._marker_pos = self._marker_states[..., :3]
+        self._marker_rot = self._marker_states[..., 3:7]
+        self._marker_actor_ids = self._humanoid_actor_ids + 1
+
+        return
+
+    #todo:[hys]
+    # 1.change color according to the task progress,[x]
+    # 2.change the size of the marker accordingly [x]
+    def _update_marker(self):
+        self._marker_pos[..., :] = self._tar_pos
+        self._marker_rot[..., :] = self._tar_rot
+        self.gym.set_actor_root_state_tensor_indexed(self.sim, gymtorch.unwrap_tensor(self._root_states),
+                                                     gymtorch.unwrap_tensor(self._marker_actor_ids), len(self._marker_actor_ids))
+        return
+
+
+    # ====================================Obstacle=====================================
+    def _parse_urdf_geometry_backup(self, urdf_path):
+        """Single XML pass: returns (half_extents [3], top_surface_node_local_positions [[x,y,height], ...])
+        half_extents: from <collision><geometry><box size="thickness width height"/></collision>
+        top_surface_node_local_positions: local-frame (x, y, height) for every full-height vertical
+        rebar post's top point — i.e. all nodes on the top surface of the cage, not restricted to
+        the outer edges. Identified as a <visual><cylinder> with rpy≈(0,0,0) (axis along Z) and
+        length ≈ cage height."""
+        tree = ET.parse(urdf_path)
+        root = tree.getroot()
+
+        box = root.find(".//collision/geometry/box")
+        if box is None:
+            raise ValueError(f"No <collision><geometry><box> found in {urdf_path}")
+        size_str = box.get("size")
+        sx, sy, sz = [float(v) for v in size_str.split()]
+        half_extents = [sx / 2.0, sy / 2.0, sz / 2.0]
+        height = sz
+
+        tol_angle = 1e-3
+        tol_len = 1e-2
+        positions = []
+
+        for visual in root.findall(".//visual"):
+            geom = visual.find("geometry/cylinder")
+            if geom is None:
+                continue
+            length = float(geom.get("length"))
+
+            origin = visual.find("origin")
+            xyz = [float(v) for v in origin.get("xyz", "0 0 0").split()]
+            rpy = [float(v) for v in origin.get("rpy", "0 0 0").split()]
+
+            is_vertical = all(abs(v) < tol_angle for v in rpy)
+            is_full_height = abs(length - height) < tol_len
+
+            if is_vertical and is_full_height:
+                x, y, _ = xyz  # every vertical post's top counts — no edge-only filtering
+                positions.append((round(x, 4), round(y, 4)))
+
+        unique_xy = sorted(set(positions))
+        top_surface_node_local_positions = [[x, y, height] for (x, y) in unique_xy]
+
+        if len(top_surface_node_local_positions) == 0:
+            raise ValueError(f"No full-height vertical posts found in {urdf_path} — check generator convention")
+
+        return half_extents, top_surface_node_local_positions
+
+    def _parse_urdf_geometry_backup2(self, urdf_path):
+        """Single XML pass: returns (half_extents [3], node_local_positions [[x,y,z], ...])
+
+        node_local_positions: local-frame grid-intersection points on the rebar LAYER NEAREST
+        x=0 (the side facing the agent), restricted to height < 1.5m.
+
+        - Vertical posts (rpy≈(0,0,0), length≈cage height) give the layer's x-value and the
+          column y-positions.
+        - Horizontal bars (rpy≈(pi/2,0,0), length≈cage width) give the row z-positions on
+          that same layer.
+        - The "near" layer is the vertical-post x-value with the smallest |x|. If two layers
+          are symmetric (tied |x|, e.g. front/back at ±thickness/2), one is picked
+          deterministically (the smaller signed x of the tied candidates).
+
+        Sorted by y ascending (left -> right, primary key), then z descending
+        (high -> low, secondary key).
+        """
+        tree = ET.parse(urdf_path)
+        root = tree.getroot()
+
+        box = root.find(".//collision/geometry/box")
+        if box is None:
+            raise ValueError(f"No <collision><geometry><box> found in {urdf_path}")
+        size_str = box.get("size")
+        sx, sy, sz = [float(v) for v in size_str.split()]
+        half_extents = [sx / 2.0, sy / 2.0, sz / 2.0]
+        height = sz
+        width = 2.0 * half_extents[1]
+
+        tol_angle = 1e-3
+        tol_len = 1e-2
+
+        vertical_xy = []  # (x, y) of each full-height vertical post
+        horizontal_xz = []  # (x, z) of each full-width horizontal bar
+
+        for visual in root.findall(".//visual"):
+            geom = visual.find("geometry/cylinder")
+            if geom is None:
+                continue
+            length = float(geom.get("length"))
+
+            origin = visual.find("origin")
+            xyz = [float(v) for v in origin.get("xyz", "0 0 0").split()]
+            rpy = [float(v) for v in origin.get("rpy", "0 0 0").split()]
+
+            is_vertical = all(abs(v) < tol_angle for v in rpy)  # cylinder axis along Z
+            is_full_height = abs(length - height) < tol_len
+
+            # horizontal-along-Y bars: rotated 90deg about X -> rpy ~ (pi/2, 0, 0)
+            is_horizontal_y = (abs(rpy[0] - math.pi / 2.0) < tol_angle
+                               and abs(rpy[1]) < tol_angle
+                               and abs(rpy[2]) < tol_angle)
+            is_full_width = abs(length - width) < tol_len
+
+            if is_vertical and is_full_height:
+                x, y, _ = xyz
+                vertical_xy.append((round(x, 4), round(y, 4)))
+            elif is_horizontal_y and is_full_width:
+                x, _, z = xyz
+                horizontal_xz.append((round(x, 4), round(z, 4)))
+
+        if len(vertical_xy) == 0:
+            raise ValueError(f"No full-height vertical posts found in {urdf_path} — check generator convention")
+        if len(horizontal_xz) == 0:
+            raise ValueError(f"No full-width horizontal bars found in {urdf_path} — check generator convention")
+
+        # ---- pick the layer nearest to x=0 ----
+        layer_xs = sorted(set(x for (x, _) in vertical_xy))
+        min_abs_x = min(abs(x) for x in layer_xs)
+        candidate_xs = [x for x in layer_xs if abs(abs(x) - min_abs_x) < tol_len]
+        near_x = candidate_xs[0]  # deterministic pick if multiple layers tie (e.g. symmetric front/back)
+
+        node_y = sorted(set(y for (x, y) in vertical_xy if abs(x - near_x) < tol_len))
+        node_z_all = sorted(set(z for (x, z) in horizontal_xz if abs(x - near_x) < tol_len), reverse=True)
+        node_z = [z for z in node_z_all if self.min_height_considered<z <= self.max_height_considered]
+
+        if len(node_z) == 0:
+            raise ValueError(f"No horizontal bars below height={self.max_height_considered}m on the near layer in {urdf_path}")
+
+        # y ascending (left->right) outer, z descending (high->low) inner
+        node_local_positions = [[near_x, y, z] for y in node_y for z in node_z]
+
+        return half_extents, node_local_positions
+
+    def _parse_urdf_geometry(self, urdf_path):
+        """Single XML pass: returns (half_extents [3], node_local_positions [[x,y,z], ...], near_layer_x)
+
+        node_local_positions: local-frame grid-intersection points on the rebar LAYER NEAREST
+        x=0 (the side facing the agent), restricted to
+        self.min_height_considered < z <= self.max_height_considered.
+
+        - Vertical posts (rpy≈(0,0,0), length≈cage height) give the layer's x-value and the
+          column y-positions.
+        - Horizontal bars (rpy≈(pi/2,0,0), length≈cage width) give the row z-positions on
+          that same layer.
+        - The "near" layer is the vertical-post x-value with the smallest |x|. If two layers
+          are symmetric (tied |x|, e.g. front/back at ±thickness/2), one is picked
+          deterministically (the smaller signed x of the tied candidates).
+
+        Sorted by y ascending (left -> right, primary key), then z descending
+        (high -> low, secondary key).
+
+        near_layer_x: the local x-offset of the near-facing rebar layer (shared by every returned node)."""
+        tree = ET.parse(urdf_path)
+        root = tree.getroot()
+
+        box = root.find(".//collision/geometry/box")
+        if box is None:
+            raise ValueError(f"No <collision><geometry><box> found in {urdf_path}")
+        size_str = box.get("size")
+        sx, sy, sz = [float(v) for v in size_str.split()]
+        half_extents = [sx / 2.0, sy / 2.0, sz / 2.0]
+        height = sz
+        width = 2.0 * half_extents[1]
+
+        tol_angle = 1e-3
+        tol_len = 1e-2
+
+        vertical_xy = []
+        horizontal_xz = []
+
+        for visual in root.findall(".//visual"):
+            geom = visual.find("geometry/cylinder")
+            if geom is None:
+                continue
+            length = float(geom.get("length"))
+
+            origin = visual.find("origin")
+            xyz = [float(v) for v in origin.get("xyz", "0 0 0").split()]
+            rpy = [float(v) for v in origin.get("rpy", "0 0 0").split()]
+
+            is_vertical = all(abs(v) < tol_angle for v in rpy)
+            is_full_height = abs(length - height) < tol_len
+
+            is_horizontal_y = (abs(rpy[0] - math.pi / 2.0) < tol_angle
+                               and abs(rpy[1]) < tol_angle
+                               and abs(rpy[2]) < tol_angle)
+            is_full_width = abs(length - width) < tol_len
+
+            if is_vertical and is_full_height:
+                x, y, _ = xyz
+                vertical_xy.append((round(x, 4), round(y, 4)))
+            elif is_horizontal_y and is_full_width:
+                x, _, z = xyz
+                horizontal_xz.append((round(x, 4), round(z, 4)))
+
+        if len(vertical_xy) == 0:
+            raise ValueError(f"No full-height vertical posts found in {urdf_path} — check generator convention")
+        if len(horizontal_xz) == 0:
+            raise ValueError(f"No full-width horizontal bars found in {urdf_path} — check generator convention")
+
+        layer_xs = sorted(set(x for (x, _) in vertical_xy))
+        min_abs_x = min(abs(x) for x in layer_xs)
+        candidate_xs = [x for x in layer_xs if abs(abs(x) - min_abs_x) < tol_len]
+        near_x = candidate_xs[0]
+
+        node_y = sorted(set(y for (x, y) in vertical_xy if abs(x - near_x) < tol_len))
+        node_z_all = sorted(set(z for (x, z) in horizontal_xz if abs(x - near_x) < tol_len), reverse=True)
+        node_z = [z for z in node_z_all if self.min_height_considered <= z <= self.max_height_considered]
+
+        if len(node_z) == 0:
+            raise ValueError(
+                f"No horizontal bars in height range ({self.min_height_considered}, "
+                f"{self.max_height_considered}] on the near layer in {urdf_path}"
+            )
+
+        node_local_positions = [[near_x, y, z] for y in node_y for z in node_z]
+
+        return half_extents, node_local_positions, near_x
+
+    def _load_obstacle_asset_urdf_backup(self):
+        self._obstacle_assets = []
+        urdf_paths = self.obstacle_urdf_dirs
+        asset_options = gymapi.AssetOptions()
+        asset_options.fix_base_link = True
+        asset_options.disable_gravity = True
+
+        half_extents_list = []  # one [3] entry per urdf/slot, in load order
+        top_nodes_list = []  # one [M_k, 3] tensor per obstacle slot (all top-surface node positions)
+
+        for urdf_path in urdf_paths:
+            asset_root, asset_file = os.path.split(urdf_path)
+            obstacle_asset = self.gym.load_asset(self.sim, asset_root, asset_file, asset_options)
+            self._obstacle_assets.append(obstacle_asset)
+
+            half_extents, _node_positions = self._parse_urdf_geometry(urdf_path)
+            half_extents_list.append(half_extents)
+            top_nodes_list.append(torch.tensor(_node_positions, device=self.device, dtype=torch.float))  # [M,3]
+
+        # [K, 3] -> broadcast to [N, K, 3]
+        half_extents_tensor = torch.tensor(half_extents_list, device=self.device, dtype=torch.float)  # [K,3]
+        self._obstacle_half_extents = half_extents_tensor.unsqueeze(0).expand(self.num_envs, -1, -1)
+
+        self._obstacle_top_nodes_local = top_nodes_list  # list of [M_k,3], indexed by obstacle slot
+
+        return len(urdf_paths)
+
+    def _load_obstacle_asset_urdf(self):
+        self._obstacle_assets = []
+        urdf_paths = self.obstacle_urdf_dirs
+        asset_options = gymapi.AssetOptions()
+        asset_options.fix_base_link = True
+        asset_options.disable_gravity = True
+
+        half_extents_list = []
+        top_nodes_list = []
+        near_layer_x_list = []  # one scalar x-offset per obstacle type
+
+        for urdf_path in urdf_paths:
+            asset_root, asset_file = os.path.split(urdf_path)
+            obstacle_asset = self.gym.load_asset(self.sim, asset_root, asset_file, asset_options)
+            self._obstacle_assets.append(obstacle_asset)
+
+            half_extents, top_node_positions, near_x = self._parse_urdf_geometry(urdf_path)
+            half_extents_list.append(half_extents)
+            top_nodes_list.append(torch.tensor(top_node_positions, device=self.device, dtype=torch.float))
+            near_layer_x_list.append(near_x)
+
+        half_extents_tensor = torch.tensor(half_extents_list, device=self.device, dtype=torch.float)
+        self._obstacle_half_extents = half_extents_tensor.unsqueeze(0).expand(self.num_envs, -1, -1)
+
+        self._obstacle_top_nodes_local = top_nodes_list
+        self._obstacle_near_layer_x = torch.tensor(near_layer_x_list, device=self.device, dtype=torch.float)  # [K]
+
+        return len(urdf_paths)
+
+    def _build_obstacle(self,env_id, env_ptr):
+        #self._obstacle_handles.append([])
+
+        col_group = env_id
+        col_filter = 2  # 0 so it collides with the humanoid (unlike markers, which use col_filter=2 to be non-collidable)
+        segmentation_id = 0
+
+        env_obstacle_handles = []
+
+        for slot_id, obstacle_asset in enumerate(self._obstacle_assets):
+            default_pose = gymapi.Transform()
+            default_pose.p = gymapi.Vec3(10., 10., 10.)
+            obstacle_handle = self.gym.create_actor(env_ptr, obstacle_asset, default_pose,
+                                                    f"obstacle_{env_id}_{slot_id}", col_group, col_filter, segmentation_id)
+            self.gym.set_rigid_body_color(env_ptr, obstacle_handle, 0, gymapi.MESH_VISUAL,
+                                          gymapi.Vec3(0.5, 0.5, 0.5))
+            env_obstacle_handles.append(obstacle_handle)
+
+            idx = self.gym.get_actor_index(env_ptr, obstacle_handle, gymapi.DOMAIN_SIM)
+            #self._obstacle_actor_idx[slot_id,env_id]=idx
+            self._obstacle_actor_ids.append(idx)
+
+        self._obstacle_handles[env_id]=env_obstacle_handles
+        return
+
+
+    def _build_obstacle_state_tensors(self):
+
+        #self._root_states will give a tensor of [number of actor, 13]
+        #13 refers to
+        #   position (3)
+        #   orientation quaternion (4)
+        #   linear velocity (3)
+        #   angular velocity (3)
+        num_actors = self._root_states.shape[0] // self.num_envs #the number of actor per environment
+
+        num_actors = self.get_num_actors_per_env()
+        num_non_obstacle=num_actors-self.obstacle_number
+
+        num_types = len(self._obstacle_assets)
+
+        # The "view" function divide the tensor of self._root_states with size: [(1+number_of_nodes)*num_envs), number_of_states_attr]
+        # into --->  a new tensor with a new size: [num_envs,(1+number_of_nodes), number_of_states_attr]
+        all_actor_states = self._root_states.view(self.num_envs, num_actors, self._root_states.shape[-1])
+        self._obstacle_states  = all_actor_states[..., num_non_obstacle:num_non_obstacle + self.obstacle_number, :]
+
+        #idx = self._obstacle_actor_idx.unsqueeze(-1).expand(-1, -1, self._root_states.shape[-1])  # [num_type, num_env, D]
+        #self._obstacle_states = torch.gather(all_actor_states, 1, idx)  # [num_type, num_env, D]
+        self._obstacle_pos = self._obstacle_states[..., 0:3]#[num_env, number of obstacles,3]
+        self._obstacle_rot = self._obstacle_states[..., 3:7]#[num_env, number of obstacles,4]
+
+        self._obstacle_actor_ids=torch.tensor(self._obstacle_actor_ids, device=self.device,dtype=torch.int32)
+        return
+
+    def _update_obstacle(self):  # Obstacle 4
+        """
+        self._obstacle_pos[..., 0:2] = self._obstacle_center_pos.unsqueeze(1)
+        self._obstacle_pos[..., 2] = 0.
+        self._obstacle_rot[..., :] = self.obstacle_quat
+        """
+        self._obstacle_pos[..., 0:2] = self._obstacle_center_pos  # [N, K, 2], no unsqueeze needed now
+        z_active = torch.zeros_like(self._obstacle_active_mask, dtype=torch.float)
+        z_parked = torch.full_like(z_active, self._obstacle_park_z)
+        self._obstacle_pos[..., 2] = torch.where(self._obstacle_active_mask, z_active, z_parked)
+        self._obstacle_rot[..., :] = self.obstacle_quat
+
+        return
+
+    # ====================================Task=====================================
+    # 1. reset task
+    #hys
+    # this function is called in the pre_physics_steps:
+    # - when a new environment is generated at the very begining of the training
+    # - if the task in the environment is finished and the
+    # - reset task is run after reseting the  actor, env tensors, sim tensors, obs of the agent body
+    # ===============================
+
+    def _reset_task_backup(self, env_ids):
+        n = len(env_ids)
+        if self.debug:
+            if n != 0:
+                print(f"number of envs: {n}")
+                if torch.any(env_ids == 0):
+                    print(f"============reset env 0============")
+
+        long_dist_min = 1.
+        long_dist_max = 10.0
+        short_dist_min = 0.5
+        short_dist_max = 1.
+
+        root_pos = self._humanoid_root_states[env_ids, 0:3]
+        near_task_mask = (torch.rand([n], dtype=torch.float, device=self.device) < self._near_prob)
+        back_task_indice = torch.rand([n], dtype=torch.float, device=self.device)
+        task_direction = torch.where(back_task_indice < self._back_prob, -1, 1)
+
+        near_rand_dist_ratio = torch.rand([n], dtype=torch.float, device=self.device)
+        long_rand_dist_ratio = torch.randn([n], dtype=torch.float, device=self.device) * 0.15 + 0.5
+        long_rand_dist_ratio = torch.clamp(long_rand_dist_ratio, 0.0, 1.0)
+        rand_distance = torch.where(near_task_mask,
+                                    near_rand_dist_ratio * (short_dist_max - short_dist_min) + short_dist_min,
+                                    task_direction * (
+                                                long_rand_dist_ratio * (long_dist_max - long_dist_min) + long_dist_min)
+                                    )
+
+        rand_sin = (torch.rand([n], device=self.device) * 2. - 1.) * 0.7
+        rand_cos = torch.sqrt(1 - rand_sin * rand_sin)
+
+        obstacle_xy = torch.stack([
+            rand_distance * rand_cos + root_pos[..., 0],
+            rand_distance * rand_sin + root_pos[..., 1]
+        ], dim=-1)  # [n, 2]
+
+        # ---- pick which obstacle slot is active for these envs ----
+        active_idx = torch.randint(0, self.num_obstacle, [n], device=self.device)  # [n]
+
+        self._obstacle_active_mask[env_ids] = False  # clear all slots for these envs
+        self._obstacle_active_mask[env_ids, active_idx] = True  # mark the chosen one active
+        self._obstacle_active_idx[env_ids] = active_idx
+
+        # only the active slot's center actually matters — inactive slots are parked by z alone
+        self._obstacle_center_pos[env_ids, active_idx] = obstacle_xy
+
+        # ---- obstacle / target orientation (active slot only) ----
+        rand_angle_deg = torch.where(
+            near_task_mask,
+            torch.zeros([n], device=self.device),
+            (torch.rand([n], device=self.device) * 2.0 - 1.0) * 45.0
+        )
+        rand_angle_rad = (rand_angle_deg / 180.0) * math.pi
+        axis = torch.zeros([n, 3], device=self.device)
+        axis[..., 2] = 1.0
+        obstacle_quat_flat = quat_from_angle_axis(rand_angle_rad, axis)  # [n, 4]
+        self.obstacle_quat[env_ids, active_idx] = obstacle_quat_flat
+
+        obstacle_origin_world = torch.cat([obstacle_xy, torch.zeros([n, 1], device=self.device)], dim=-1)  # [n,3]
+
+        # half-extents of the ACTIVE obstacle per env (types can differ in size)
+        active_half_extents = self._obstacle_half_extents[env_ids, active_idx]  # [n, 3]
+
+        # ---- pick a random top-surface node from the active obstacle's own node list ----
+        # done per-type since each URDF can have a different number of nodes (M_k)
+        selected_local_node = torch.zeros([n, 3], device=self.device)
+        for k in range(self.num_obstacle):
+            type_mask = (active_idx == k)
+            if not torch.any(type_mask):
+                continue
+            local_indices = type_mask.nonzero(as_tuple=False).flatten()
+            node_local_k = self._obstacle_top_nodes_local[k]  # [M_k, 3]
+            M_k = node_local_k.shape[0]
+            n_k = local_indices.shape[0]
+            picked = torch.randint(0, M_k, [n_k], device=self.device)
+            selected_local_node[local_indices] = node_local_k[picked]
+
+        world_node_pos_random = obstacle_origin_world + quat_rotate(obstacle_quat_flat, selected_local_node)  # [n, 3]
+
+        # ---- center-top-surface option for near tasks ----
+        world_node_pos_center = obstacle_origin_world.clone()
+        world_node_pos_center[..., 2] = 2.0 * active_half_extents[..., 2]
+
+        center_near_roll = torch.rand([n], device=self.device)
+        center_near_task_mask = near_task_mask & (center_near_roll < self._center_near_task_prob)
+        world_node_pos = torch.where(center_near_task_mask.unsqueeze(-1), world_node_pos_center, world_node_pos_random)
+
+        # ---- random height offset ----
+        if (self.active_random_height>0):
+            random_height_offset = torch.rand([n], device=self.device) * self.active_random_height
+            world_node_pos[..., 2] = world_node_pos[..., 2] + random_height_offset
+
+        self._tar_pos[env_ids] = world_node_pos
+        self._tar_rot[env_ids] = obstacle_quat_flat
+
+        self._tar_progress[env_ids] = torch.zeros([n], dtype=torch.float, device=self.device)
+
+        return
+
+    def _reset_task_backup2(self, env_ids):
+        n = len(env_ids)
+        if self.debug:
+            if n != 0:
+                print(f"number of envs: {n}")
+                if torch.any(env_ids == 0):
+                    print(f"============reset env 0============")
+
+        long_dist_min = 0.5
+        long_dist_max = 10.0
+        short_dist_min = 0.3
+        short_dist_max = 0.5
+
+        root_pos = self._humanoid_root_states[env_ids, 0:3]
+        near_task_mask = (torch.rand([n], dtype=torch.float, device=self.device) < self._near_prob)
+        back_task_indice = torch.rand([n], dtype=torch.float, device=self.device)
+        task_direction = torch.where(back_task_indice < self._back_prob, -1, 1)
+
+        near_rand_dist_ratio = torch.rand([n], dtype=torch.float, device=self.device)
+        long_rand_dist_ratio = torch.randn([n], dtype=torch.float, device=self.device) * 0.15 + 0.5
+        long_rand_dist_ratio = torch.clamp(long_rand_dist_ratio, 0.0, 1.0)
+        rand_distance = torch.where(near_task_mask,
+                                    near_rand_dist_ratio * (short_dist_max - short_dist_min) + short_dist_min,
+                                    task_direction * (
+                                            long_rand_dist_ratio * (long_dist_max - long_dist_min) + long_dist_min)
+                                    )
+
+        rand_sin = (torch.rand([n], device=self.device) * 2. - 1.) * 0.7
+        rand_cos = torch.sqrt(1 - rand_sin * rand_sin)
+
+        obstacle_xy = torch.stack([
+            rand_distance * rand_cos + root_pos[..., 0],
+            rand_distance * rand_sin + root_pos[..., 1]
+        ], dim=-1)  # [n, 2]
+
+        # ---- pick which obstacle slot is active for these envs ----
+        active_idx = torch.randint(0, self.num_obstacle, [n], device=self.device)  # [n]
+
+        self._obstacle_active_mask[env_ids] = False
+        self._obstacle_active_mask[env_ids, active_idx] = True
+        self._obstacle_active_idx[env_ids] = active_idx
+
+        self._obstacle_center_pos[env_ids, active_idx] = obstacle_xy
+
+        # ---- obstacle / target orientation (active slot only) ----
+        rand_angle_deg = torch.where(
+            near_task_mask,
+            torch.zeros([n], device=self.device),
+            (torch.rand([n], device=self.device) * 2.0 - 1.0) * 45.0
+        )
+        rand_angle_rad = (rand_angle_deg / 180.0) * math.pi
+        axis = torch.zeros([n, 3], device=self.device)
+        axis[..., 2] = 1.0
+        obstacle_quat_flat = quat_from_angle_axis(rand_angle_rad, axis)  # [n, 4]
+        self.obstacle_quat[env_ids, active_idx] = obstacle_quat_flat
+
+        obstacle_origin_world = torch.cat([obstacle_xy, torch.zeros([n, 1], device=self.device)], dim=-1)  # [n,3]
+
+        # ---- pick a random node from the active obstacle's own (near-layer, h<1.5m) list ----
+        selected_local_node = torch.zeros([n, 3], device=self.device)
+        for k in range(self.num_obstacle):
+            type_mask = (active_idx == k)
+            if not torch.any(type_mask):
+                continue
+            local_indices = type_mask.nonzero(as_tuple=False).flatten()
+            node_local_k = self._obstacle_top_nodes_local[k]  # [M_k, 3]
+            M_k = node_local_k.shape[0]
+            n_k = local_indices.shape[0]
+            picked = torch.randint(0, M_k, [n_k], device=self.device)
+            selected_local_node[local_indices] = node_local_k[picked]
+
+        world_node_pos = obstacle_origin_world + quat_rotate(obstacle_quat_flat, selected_local_node)  # [n, 3]
+
+        if (self.active_random_height > 0):
+            random_height_offset = torch.rand([n], device=self.device) * self.active_random_height
+            world_node_pos[..., 2] = world_node_pos[..., 2] + random_height_offset
+
+        self._tar_pos[env_ids] = world_node_pos
+        self._tar_rot[env_ids] = obstacle_quat_flat
+
+        self._tar_progress[env_ids] = torch.zeros([n], dtype=torch.float, device=self.device)
+
+        return
+
+    def _reset_task(self, env_ids):
+        n = len(env_ids)
+        if self.debug:
+            if n != 0:
+                print(f"number of envs: {n}")
+                if torch.any(env_ids == 0):
+                    print(f"============reset env 0============")
+
+        long_dist_min = 0.5
+        long_dist_max = 10.0
+        short_dist_min = 0.3
+        short_dist_max = 0.5
+
+        root_pos = self._humanoid_root_states[env_ids, 0:3]
+        near_task_mask = (torch.rand([n], dtype=torch.float, device=self.device) < self._near_prob)
+        back_task_indice = torch.rand([n], dtype=torch.float, device=self.device)
+        task_direction = torch.where(back_task_indice < self._back_prob, -1, 1)
+
+        near_rand_dist_ratio = torch.rand([n], dtype=torch.float, device=self.device)
+        long_rand_dist_ratio = torch.randn([n], dtype=torch.float, device=self.device) * 0.15 + 0.5
+        long_rand_dist_ratio = torch.clamp(long_rand_dist_ratio, 0.0, 1.0)
+        rand_distance = torch.where(near_task_mask,
+                                    near_rand_dist_ratio * (short_dist_max - short_dist_min) + short_dist_min,
+                                    task_direction * (
+                                            long_rand_dist_ratio * (long_dist_max - long_dist_min) + long_dist_min)
+                                    )
+
+        rand_sin = (torch.rand([n], device=self.device) * 2. - 1.) * 0.7
+        rand_cos = torch.sqrt(1 - rand_sin * rand_sin)
+
+        obstacle_xy = torch.stack([
+            rand_distance * rand_cos + root_pos[..., 0],
+            rand_distance * rand_sin + root_pos[..., 1]
+        ], dim=-1)  # [n, 2]
+
+        active_idx = torch.randint(0, self.num_obstacle, [n], device=self.device)  # [n]
+
+        self._obstacle_active_mask[env_ids] = False
+        self._obstacle_active_mask[env_ids, active_idx] = True
+        self._obstacle_active_idx[env_ids] = active_idx
+
+        self._obstacle_center_pos[env_ids, active_idx] = obstacle_xy
+
+        rand_angle_deg = torch.where(
+            near_task_mask,
+            torch.zeros([n], device=self.device),
+            (torch.rand([n], device=self.device) * 2.0 - 1.0) * 45.0
+        )
+        rand_angle_rad = (rand_angle_deg / 180.0) * math.pi
+        axis = torch.zeros([n, 3], device=self.device)
+        axis[..., 2] = 1.0
+        obstacle_quat_flat = quat_from_angle_axis(rand_angle_rad, axis)  # [n, 4]
+        self.obstacle_quat[env_ids, active_idx] = obstacle_quat_flat
+
+        obstacle_origin_world = torch.cat([obstacle_xy, torch.zeros([n, 1], device=self.device)], dim=-1)  # [n,3]
+
+        # ---- pick a random node from the active obstacle's own (near-layer, h<1.5m) list ----
+        selected_local_node = torch.zeros([n, 3], device=self.device)
+        for k in range(self.num_obstacle):
+            type_mask = (active_idx == k)
+            if not torch.any(type_mask):
+                continue
+            local_indices = type_mask.nonzero(as_tuple=False).flatten()
+            node_local_k = self._obstacle_top_nodes_local[k]  # [M_k, 3]
+            M_k = node_local_k.shape[0]
+            n_k = local_indices.shape[0]
+            picked = torch.randint(0, M_k, [n_k], device=self.device)
+            selected_local_node[local_indices] = node_local_k[picked]
+
+        world_node_pos_random = obstacle_origin_world + quat_rotate(obstacle_quat_flat, selected_local_node)  # [n, 3]
+
+
+        # ---- center-top-surface option for near tasks ----
+        world_node_pos_center = obstacle_origin_world.clone()
+        near_x_per_env = self._obstacle_near_layer_x[active_idx]  # [n]
+        world_node_pos_center[...,0]+=near_x_per_env
+
+        world_node_pos_center[...,2]+=(torch.rand([n], device=self.device) *
+                                       (self.max_height_considered - self.min_height_considered)
+                                       + self.min_height_considered)
+
+        center_near_roll = torch.rand([n], device=self.device)
+        center_near_task_mask = near_task_mask & (center_near_roll < self._center_near_task_prob)
+        world_node_pos = torch.where(center_near_task_mask.unsqueeze(-1), world_node_pos_center, world_node_pos_random)
+
+        # ---- center-of-near-layer option for near tasks ----
+
+        if (self.active_random_height > 0):
+            random_height_offset = torch.rand([n], device=self.device) * self.active_random_height
+            #world_node_pos[..., 2] = world_node_pos[..., 2] + random_height_offset
+            world_node_pos[..., 2] = torch.clamp(world_node_pos[..., 2] + random_height_offset,max=self.max_height_considered,min=self.min_height_considered)
+
+        self._tar_pos[env_ids] = world_node_pos
+        self._tar_rot[env_ids] = obstacle_quat_flat
+
+        self._tar_progress[env_ids] = torch.zeros([n], dtype=torch.float, device=self.device)
+
+        return
+
+    #todo [hys|x]:
+    # change the reset task mask according to the progress of the task
+    # if task progress is 1 trigger reset task
+    # update task is called at pre_physics_step
+    def _update_task(self):
+        self._tar_progress= torch.where(self._task_on_work,
+                                        torch.clamp(self._tar_progress+self.dt,max=(self.task_duration+0.001)),
+                                        self._tar_progress
+                                        )
+        if (not self.headless):
+            for env_id, env_ptr in enumerate(self.envs):
+                marker_handle = self._marker_handles[env_id]
+                if (self._tar_progress[env_id] >= self.task_duration):
+                    self.gym.set_rigid_body_color(env_ptr, marker_handle, 0, gymapi.MESH_VISUAL, gymapi.Vec3(0.0, 0.5, 0.0))
+                else:
+                    self.gym.set_rigid_body_color(env_ptr, marker_handle, 0, gymapi.MESH_VISUAL, gymapi.Vec3(0.8, 0.0, 0.0))
+
+        return
+
+    #todo:[hys]
+    # 1. observe the task progress[x]
+    # 2.register the task on work to self._task_on_work [x]
+    # observations include the position of the tar poisiton, and the root states
+    def _compute_task_obs(self, env_ids=None):
+        #reach_distance = 0.3
+        reach_distance = self.task_reach_dist
+        if (env_ids is None):
+            root_states = self._humanoid_root_states
+            tar_pos = self._tar_pos
+            tar_rot= self._tar_rot
+            reach_body_pos=self._rigid_body_pos[:, self._reach_body_id, :]
+            #_tar_progress=self._tar_progress
+            _tar_progress=self._tar_progress/self.task_duration
+            pre_root_pos = self._prev_root_pos
+            reach_body_pos_diff = (reach_body_pos-tar_pos.unsqueeze(1))
+            reach_body_pos_err = torch.sum(reach_body_pos_diff*reach_body_pos_diff, dim=-1)
+            reach_body_pos_distance=torch.sqrt(reach_body_pos_err)
+            #touching_mask = torch.all(reach_body_pos_distance <= 0.2, dim=1)
+            task_on_work=torch.all(reach_body_pos_distance <= reach_distance, dim=1)
+            self._task_on_work=task_on_work
+
+            obstacle_pos = self._obstacle_pos
+            obstacle_rot = self._obstacle_rot
+            obstacle_half_extents = self._obstacle_half_extents
+
+        else:
+            root_states = self._humanoid_root_states[env_ids]
+            tar_pos = self._tar_pos[env_ids]
+            tar_rot = self._tar_rot[env_ids]
+            reach_body_pos=self._rigid_body_pos[env_ids]
+            reach_body_pos=reach_body_pos[:,self._reach_body_id,:]
+            #_tar_progress=self._tar_progress[env_ids]
+            _tar_progress=self._tar_progress[env_ids]/self.task_duration
+            pre_root_pos = self._prev_root_pos[env_ids]
+            reach_body_pos_diff = (reach_body_pos-tar_pos.unsqueeze(1))
+            reach_body_pos_err = torch.sum(reach_body_pos_diff*reach_body_pos_diff, dim=-1)
+            reach_body_pos_distance=torch.sqrt(reach_body_pos_err)
+            #touching_mask = torch.all(reach_body_pos_distance <= 0.2, dim=1)
+            task_on_work=torch.all(reach_body_pos_distance <= reach_distance, dim=1)
+            self._task_on_work[env_ids]=task_on_work
+
+            obstacle_pos = self._obstacle_pos[env_ids]
+            obstacle_rot = self._obstacle_rot[env_ids]
+            obstacle_half_extents = self._obstacle_half_extents[env_ids]
+
+        task_obs=compute_location_observations3(root_states, tar_pos, pre_root_pos, self.dt, _tar_progress, task_on_work)
+
+        tar_orient_obs = compute_target_orientation_obs(root_states[:, 3:7], tar_rot)
+
+        ray_obs = compute_ray_obstacle_observations(
+            root_states[:, 0:3], root_states[:, 3:7],
+            obstacle_pos, obstacle_rot, obstacle_half_extents,
+            self._ray_num_rays_per_layer, self._ray_max_dist, self._ray_height_offsets
+        )
+
+        if env_ids is None:
+            self._last_ray_obs = ray_obs.detach()
+
+        #obs = torch.cat([task_obs, ray_obs], dim=-1)
+        obs = torch.cat([task_obs, tar_orient_obs, ray_obs], dim=-1)
+        #obs = task_obs
+        return obs
+
+
+    #[todo| done]:change the JIT compute_reach_reward function
+    def _compute_reward(self, actions):
+        reach_body_pos = self._rigid_body_pos[:, self._reach_body_id, :]
+        root_rot = self._humanoid_root_states[..., 3:7]
+        root_pos = self._humanoid_root_states[..., 0:3]
+        pre_root_pos=self._prev_root_pos
+        #task_progress= self._tar_progress
+        task_progress= self._tar_progress/self.task_duration
+
+        task_on_work = self._task_on_work
+
+        if self.debug:
+            """
+            rwd = compute_reach_reward_2(reach_body_pos,
+                                             root_pos,
+                                             pre_root_pos,
+                                             self._tar_pos,
+                                             self._tar_speed,
+                                             self.dt,
+                                             task_progress,
+                                              task_on_work
+                                             )
+            #tensor[0:total reward; 1:vel_rwd; 2:reach_body_reward;
+            #       3:progress reward;   4:task_on_work]
+            print(f"{rwd[0][0]:<20};\t {rwd[1][0]:<20};\t{rwd[2][0]:<20};\t{rwd[3][0]:<20};\t{rwd[4][0]};")
+
+            rwd = compute_reach_reward_3(reach_body_pos, root_pos,pre_root_pos, root_rot, self._tar_pos,
+                                         self._tar_speed, self.dt, task_progress, task_on_work)
+            print(f"{rwd[0][0]:<20};\t {rwd[1][0]:<20};\t{rwd[2][0]:<20};\t{rwd[3][0]:<20};\t{rwd[4][0]:<20};\t{rwd[5][0]};")
+            """
+            rwd = compute_reach_reward_4(reach_body_pos,
+                                         root_pos,
+                                         pre_root_pos,
+                                         root_rot,
+                                         self._tar_pos,
+                                         self._tar_rot,
+                                         self._tar_speed,
+                                         self.dt,
+                                         task_progress,
+                                         task_on_work
+                                         )
+            # tensor[0:total reward; 1:vel_rwd; 2:reach_body_reward;
+            #       3:orient_rwd;   4:progress reward;   5:task_on_work]
+            print(
+                f"{rwd[0][0]:<20};\t {rwd[1][0]:<20};\t{rwd[2][0]:<20};\t{rwd[3][0]:<20};\t{rwd[4][0]:<20};\t{rwd[5][0]};")
+            self.rew_buf[:] = rwd[0]
+
+        else:
+            """
+            rwd = compute_reach_reward_2(reach_body_pos,
+                                             root_pos,
+                                             pre_root_pos,
+                                             self._tar_pos,
+                                             self._tar_speed,
+                                             self.dt,
+                                             task_progress,
+                                             task_on_work
+                                             )
+            
+            rwd = compute_reach_reward_3(reach_body_pos,root_pos,pre_root_pos,root_rot,self._tar_pos,
+                                         self._tar_speed,self.dt,task_progress,task_on_work)"""
+
+            rwd = compute_reach_reward_4(reach_body_pos,
+                                         root_pos,
+                                         pre_root_pos,
+                                         root_rot,
+                                         self._tar_pos,
+                                         self._tar_rot,
+                                         self._tar_speed,
+                                         self.dt,
+                                         task_progress,
+                                         task_on_work
+                                         )
+            self.rew_buf[:] = rwd[0]
+        return
+
+    #only for visualization. called when the function render() is called
+    #function to draw the task to move the targeted body part to the target position
+    # todo:
+    #  1. task color change according to the task progress [done]
+    #  2. change the size of the task zone accordingly [x]
+    #  ---refer to the changes in _update_marker
+    def _draw_task(self):
+        # use this function to  and red points in the scene,
+        #self._update_marker()
+        # then create the new visualization of the new target position
+        cols = np.array([[0.0, 1.0, 0.0]], dtype=np.float32)
+
+        #remove the previous lines
+        self.gym.clear_lines(self.viewer)
+
+        #draw obs rays
+        self._draw_rays()
+        self._draw_tar_orientation()
+
+        #hys modification
+        #get the tar_pos
+        ends = self._tar_pos
+
+        #for each reach_body_id, create the start end pairs
+        st_vert = []
+        for id in self._reach_body_id:
+            starts = self._rigid_body_pos[:, id, :]  # (env_num,3)
+            vert = torch.cat([starts, ends], dim=-1).cpu().numpy()  # (env_num,6)
+            st_vert.append(vert)
+        verts = np.stack(st_vert, axis=1)  # (env_num,target_part_num,6)
+
+        for i, env_ptr in enumerate(self.envs):
+            curr_verts = verts[i] #(target_part_num,6)
+            for curr_vert in curr_verts:
+                curr_vert = curr_vert.reshape([1, 6])
+                self.gym.add_lines(self.viewer, env_ptr, curr_vert.shape[0], curr_vert, cols)
+        return
+
+
+    def _draw_rays(self):
+        #self.gym.clear_lines(self.viewer)
+
+        root_states = self._humanoid_root_states
+        root_pos = root_states[:, 0:3]
+        root_rot = root_states[:, 3:7]
+
+        N = self.num_envs
+        R = self._ray_num_rays_per_layer
+        # B=len(self._ray_height_offsets)
+        B = self._ray_height_offsets.shape[0]
+
+        angles = torch.arange(R, device=self.device, dtype=torch.float) * (2.0 * math.pi / R)
+        local_dirs = torch.stack([torch.cos(angles), torch.sin(angles), torch.zeros_like(angles)], dim=-1)
+
+        heading_rot = torch_utils.calc_heading_quat(root_rot)
+        heading_rot_b = heading_rot.unsqueeze(1).expand(N, R, 4).reshape(N * R, 4)
+        local_dirs_b = local_dirs.unsqueeze(0).expand(N, R, 3).reshape(N * R, 3)
+        world_dirs = quat_rotate(heading_rot_b, local_dirs_b).reshape(N, R, 3)
+
+        offset_vec = torch.stack([torch.zeros_like(self._ray_height_offsets),
+                                  torch.zeros_like(self._ray_height_offsets),
+                                  self._ray_height_offsets], dim=-1)
+        origins = root_pos.unsqueeze(1) + offset_vec.unsqueeze(0)
+
+        # ---- use cached ray_obs instead of recomputing ----
+        if not hasattr(self, '_last_ray_obs'):
+            return  # not computed yet (e.g. very first frame before _compute_task_obs ran)
+        ray_obs = self._last_ray_obs.reshape(N, B, R)
+
+        touched = ray_obs > 0.0
+        draw_len = torch.where(touched, ray_obs, torch.full_like(ray_obs, self._ray_max_dist))
+
+        origins_b = origins.unsqueeze(2).expand(N, B, R, 3)
+        dirs_b = world_dirs.unsqueeze(1).expand(N, B, R, 3)
+        ends_b = origins_b + dirs_b * draw_len.unsqueeze(-1)
+
+        origins_np = origins_b.cpu().numpy()
+        ends_np = ends_b.cpu().numpy()
+        touched_np = touched.cpu().numpy()
+
+        red = np.array([1.0, 0.0, 0.0], dtype=np.float32)
+        green = np.array([0.0, 1.0, 0.0], dtype=np.float32)
+
+        for i, env_ptr in enumerate(self.envs):
+            verts_list = []
+            colors_list = []
+            for b in range(B):
+                for r in range(R):
+                    start = origins_np[i, b, r]
+                    end = ends_np[i, b, r]
+                    verts_list.append(np.concatenate([start, end]))
+                    colors_list.append(red if touched_np[i, b, r] else green)
+
+            verts = np.array(verts_list, dtype=np.float32).reshape(-1, 6)
+            colors = np.array(colors_list, dtype=np.float32).reshape(-1, 3)
+            self.gym.add_lines(self.viewer, env_ptr, verts.shape[0], verts, colors)
+
+        return
+
+    def _draw_tar_orientation(self):
+        root_states = self._humanoid_root_states  # not used for this, but kept for pattern consistency
+
+        N = self.num_envs
+        arrow_len = 0.5  # meters, tune to taste
+
+        # forward direction in the target's local frame, rotated into world by tar_rot
+        forward = torch.zeros([N, 3], device=self.device)
+        forward[..., 0] = 1.0
+        world_forward = quat_rotate(self._tar_rot, forward)  # [N, 3]
+
+        starts = self._tar_pos  # [N, 3]
+        ends = starts + world_forward * arrow_len  # [N, 3]
+
+        verts = torch.cat([starts, ends], dim=-1).cpu().numpy()  # [N, 6]
+
+        black = np.array([[0.0, 0.0, 0.0]], dtype=np.float32)
+
+        for i, env_ptr in enumerate(self.envs):
+            curr_verts = verts[i].reshape([1, 6])
+            self.gym.add_lines(self.viewer, env_ptr, curr_verts.shape[0], curr_verts, black)
+
+        return
+#####################################################################
+###=========================jit functions=========================###
+#####################################################################
+
+#todo:[hys|x] update the compute observation with the task progress
+@torch.jit.script
+def compute_location_observations3(root_states, tar_pos, prev_root_pos, dt, tar_progress,task_on_work):
+    # type: (Tensor, Tensor,Tensor,float, Tensor,Tensor) -> Tensor
+    root_pos = root_states[:,0:3]
+    root_rot = root_states[:, 3:7]
+    heading_rot = torch_utils.calc_heading_quat_inv(root_rot)
+
+    local_tar_pos = tar_pos-root_pos
+    local_tar_pos[..., -1] = tar_pos[..., -1]
+    local_tar_pos3= quat_rotate(heading_rot,local_tar_pos)
+
+    #local_tar_pos3=quat_rotate(heading_rot,tar_pos)
+    local_tar_pos2 = local_tar_pos3[..., 0:2]
+    target_height = tar_pos[...,2:3]
+
+    #root velocity to target
+    tar_dir = torch.nn.functional.normalize(local_tar_pos2,dim=-1)
+    delta_root_pos = root_pos-prev_root_pos
+    root_vel = delta_root_pos / dt
+    tar_speed_2_root = torch.sum(tar_dir * root_vel[..., :2], dim=-1).unsqueeze(1)*tar_dir
+    #task_on_work_2d=task_on_work.unsqueeze(1)
+    tar_progress_2d=tar_progress.unsqueeze(1)
+
+    #obs = torch.cat([local_tar_pos2, target_height,task_on_work_2d,tar_progress_2d], dim=-1)
+    obs2 = torch.cat([local_tar_pos2, target_height, tar_speed_2_root, tar_progress_2d], dim=-1)
+    return obs2
+
+@torch.jit.script
+def compute_ray_obstacle_observations(root_pos, root_rot,
+                                       obstacle_pos, obstacle_rot, obstacle_half_extents,
+                                       num_rays, max_dist, height_offsets):
+    # type: (Tensor, Tensor, Tensor, Tensor, Tensor, int, float, Tensor) -> Tensor
+    # root_pos:              [N, 3]
+    # root_rot:              [N, 4]
+    # obstacle_pos:          [N, K, 3]  world-frame box centers (per env, per obstacle slot)
+    # obstacle_rot:          [N, K, 4]  world-frame box orientation
+    # obstacle_half_extents: [N, K, 3]  per-env, per-slot half extents (padded slots -> tiny/parked box, naturally no-hit)
+    # height_offsets:        [B]        z-offset from root per ray band, e.g. [ankle, 0.0, chest]
+    # returns:               [N, B * num_rays]   (band-major: band0's 12 rays, then band1's 12, ...)
+
+    N = root_pos.shape[0]
+    K = obstacle_pos.shape[1]
+    R = num_rays
+    B = height_offsets.shape[0]
+
+    eps = 1e-8
+
+    # ---- 12 evenly spaced ray directions in the root's local frame, first ray = local +x (forward) ----
+    angles = torch.arange(R, device=root_pos.device, dtype=root_pos.dtype) * (2.0 * math.pi / R)
+    local_dirs = torch.stack([torch.cos(angles), torch.sin(angles), torch.zeros_like(angles)], dim=-1)  # [R, 3]
+
+    # ---- rotate rays into world using heading only (yaw), so ray 0 = root's current facing (x,y) ----
+    heading_rot = torch_utils.calc_heading_quat(root_rot)  # [N, 4]
+    heading_rot_b = heading_rot.unsqueeze(1).expand(N, R, 4).reshape(N * R, 4)
+    local_dirs_b = local_dirs.unsqueeze(0).expand(N, R, 3).reshape(N * R, 3)
+    world_dirs = quat_rotate(heading_rot_b, local_dirs_b).reshape(N, R, 3)  # [N, R, 3]
+
+    # ---- ray origins per height band ----
+    offset_vec = torch.stack([torch.zeros_like(height_offsets),
+                               torch.zeros_like(height_offsets),
+                               height_offsets], dim=-1)  # [B, 3]
+    origins = root_pos.unsqueeze(1) + offset_vec.unsqueeze(0)  # [N, B, 3]
+
+    #reset center of obstacle pos (height)
+    obstacle_pos = obstacle_pos.clone()
+    obstacle_pos[...,2]=obstacle_pos[...,2]+obstacle_half_extents[...,2]
+
+    # ---- broadcast to [N, B, R, K, 3/4] and flatten ----
+    origins_k = origins.unsqueeze(2).unsqueeze(3).expand(N, B, R, K, 3)
+    dirs_k = world_dirs.unsqueeze(1).unsqueeze(3).expand(N, B, R, K, 3)
+    obs_pos_k = obstacle_pos.unsqueeze(1).unsqueeze(1).expand(N, B, R, K, 3)
+    obs_rot_k = obstacle_rot.unsqueeze(1).unsqueeze(1).expand(N, B, R, K, 4)
+    half_ext_k = obstacle_half_extents.unsqueeze(1).unsqueeze(1).expand(N, B, R, K, 3)
+
+    Ntot = N * B * R * K
+    rel = (origins_k - obs_pos_k).reshape(Ntot, 3)
+    dirs_flat = dirs_k.reshape(Ntot, 3)
+    rot_flat = obs_rot_k.reshape(Ntot, 4)
+    half_ext_flat = half_ext_k.reshape(Ntot, 3)
+
+    # ---- transform ray into each box's local frame ----
+    local_rel = quat_rotate_inverse(rot_flat, rel)
+    local_dir = quat_rotate_inverse(rot_flat, dirs_flat)
+
+    # ---- slab test, axis by axis ----
+    parallel = local_dir.abs() < eps
+    safe_dir = torch.where(parallel, torch.ones_like(local_dir), local_dir)
+
+    t1 = (-half_ext_flat - local_rel) / safe_dir
+    t2 = (half_ext_flat - local_rel) / safe_dir
+    tmin_axis = torch.minimum(t1, t2)
+    tmax_axis = torch.maximum(t1, t2)
+
+    inside = local_rel.abs() <= half_ext_flat
+    big = 1e9
+    tmin_axis = torch.where(parallel,
+                             torch.where(inside, -big * torch.ones_like(tmin_axis), big * torch.ones_like(tmin_axis)),
+                             tmin_axis)
+    tmax_axis = torch.where(parallel,
+                             torch.where(inside, big * torch.ones_like(tmax_axis), -big * torch.ones_like(tmax_axis)),
+                             tmax_axis)
+
+    tmin = torch.max(tmin_axis, dim=-1)[0]
+    tmax = torch.min(tmax_axis, dim=-1)[0]
+
+    hit = (tmax >= tmin) & (tmax >= 0.0)          # ray actually intersects this box
+    t_hit = torch.where(tmin >= 0.0, tmin, tmax)  # first intersection at t >= 0
+    t_hit = torch.clamp_min(t_hit, 0.0)
+
+    # per-(ray,box) result before combining across boxes: only meaningful where hit==True
+    t_hit = torch.where(hit, t_hit, torch.full_like(t_hit, float('inf')))
+    t_hit = t_hit.reshape(N, B, R, K)
+
+    # ---- nearest obstacle per ray across all K slots ----
+    min_dist = torch.min(t_hit, dim=-1)[0]  # [N, B, R], inf if no obstacle in this env hit this ray
+
+    no_hit = torch.isinf(min_dist)
+    clamped = torch.clamp(min_dist, 0.0, max_dist)
+    obs = torch.where(no_hit, torch.zeros_like(clamped), clamped)
+
+    return obs.reshape(N, B * R)
+@torch.jit.script
+def compute_target_orientation_obs(root_rot, tar_quat):
+    # type: (Tensor, Tensor) -> Tensor
+    # root_rot: [N, 4]
+    # tar_quat: [N, 4]
+    # returns:  [N, 2]  target's forward direction, expressed in the agent's local heading frame
+    heading_rot = torch_utils.calc_heading_quat_inv(root_rot)
+
+    forward = torch.zeros_like(root_rot[..., 0:3])
+    forward[..., 0] = 1.0
+
+    tar_forward_world = quat_rotate(tar_quat, forward)
+    local_tar_dir = quat_rotate(heading_rot, tar_forward_world)
+
+    return local_tar_dir[..., 0:2]
+
+
+@torch.jit.script
+def compute_reach_reward_4(reach_body_pos, root_pos, prev_root_pos, root_rot,
+                               tar_pos, tar_rot, tar_speed, dt, task_progress, task_on_work):
+
+    # type: (Tensor, Tensor, Tensor, Tensor, Tensor, Tensor, float, float, Tensor, Tensor) -> Tuple[Tensor,Tensor,Tensor,Tensor,Tensor,Tensor]
+
+    exp_root_speed= 1.2 #tar_speed, any speed larger than this baseline will result in reward of 1
+    expected_dist_max= 0.5
+
+    w_v = 0.2
+    w_d = 0.4
+    w_o = 0.2
+    w_p = 0.2
+
+
+    vel_err_scale=4.0
+    reach_err_scale=15.0
+
+    #[todo 1|done] calculate the horizontal distance from root to the target on xy plane
+    root_pos_diff = tar_pos[..., 0:2] - root_pos[..., 0:2]  # diff on xy plane
+
+    #[todo 2|done]calculate the root velocity reward
+    #calculate the root velocity
+    tar_dir = torch.nn.functional.normalize(root_pos_diff, dim=-1)
+    delta_root_pos = root_pos - prev_root_pos
+    root_vel = delta_root_pos / dt
+
+    # if tar_dir and root vel in same direction tar_dir_speed >0
+    tar_dir_speed = torch.sum(tar_dir * root_vel[..., :2], dim=-1)
+    tar_vel_err = torch.clamp_min(exp_root_speed - tar_dir_speed, 0.)
+
+    # calculate velocity reward
+    vel_reward = torch.exp(-vel_err_scale * (tar_vel_err * tar_vel_err))
+    speed_mask = tar_dir_speed <= 0
+    vel_reward[speed_mask] = 0.
+    # vel_reward[task_on_work]=1.
+
+    # [todo 3| calculate the facing dir rwd]
+    root_heading_rot = torch_utils.calc_heading_quat(root_rot)
+    root_forward = torch.zeros_like(root_pos)
+    root_forward[..., 0] = 1.0
+    root_forward = quat_rotate(root_heading_rot, root_forward)
+
+    tar_heading_rot = torch_utils.calc_heading_quat(tar_rot)
+    tar_forward = torch.zeros_like(root_pos)
+    tar_forward[..., 0] = 1.0
+    tar_forward = quat_rotate(tar_heading_rot, tar_forward)
+
+    orient_align = torch.sum(root_forward[..., 0:2] * tar_forward[..., 0:2], dim=-1)  # cos(angle) in [-1, 1]
+    orient_align = torch.clamp(orient_align, -1.0 + 1e-7, 1.0 - 1e-7)
+    orient_angle = torch.acos(orient_align)
+    #orient_rwd = torch.clamp_min(1.-orient_angle/math.pi, 0.0)
+    orient_rwd = 1.0-torch.pow(orient_angle, 0.5)
+
+
+    #orient_rwd = 0.5 * (orient_align + 1.0)  # remap to [0, 1]
+
+    # [todo 4|done]calculate hand dist reward
+    reach_body_pos_mid = torch.sum(reach_body_pos / reach_body_pos.shape[1], dim=1)
+    midpoint_diff = tar_pos - reach_body_pos_mid
+    midpoint_err = torch.sum(midpoint_diff * midpoint_diff, dim=-1)
+    reach_body_rwd = torch.exp(-reach_err_scale * midpoint_err)
+
+    reward =  w_v * vel_reward + w_d * reach_body_rwd + w_o * orient_rwd + w_p * task_progress
+
+    succ=task_progress>=1.
+    reward = torch.where(succ, torch.ones_like(reward),reward)
+
+    return reward, vel_reward, reach_body_rwd, orient_rwd,task_progress, task_on_work
+

@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<robot name="rebar_grid_0p3x1p8_10M_300">
+
+  <material name="rebar_steel">
+    <color rgba="0.35 0.35 0.35 1.0"/>
+  </material>
+
+  <link name="rebar_slab_grid_link">
+
+    <!-- ===================== VISUAL ONLY: two-way rebar grid, single flat layer ===================== -->
+    <!-- Pivot: centered in X and Y, at height z=0.0 -->
+    <!-- 7 bars running along X (length=0.3m), spaced along Y -->
+    <!-- 2 bars running along Y (length=1.8m), spaced along X -->
+    <!-- NO COLLISION GEOMETRY -- visual only, per request -->
+    <visual>
+      <origin xyz="0 -0.9000 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.00565" length="0.3"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.6000 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.00565" length="0.3"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.3000 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.00565" length="0.3"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.0000 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.00565" length="0.3"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0.3000 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.00565" length="0.3"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0.6000 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.00565" length="0.3"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0.9000 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.00565" length="0.3"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.1500 0 0.0000" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.00565" length="1.8"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0.1500 0 0.0000" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.00565" length="1.8"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+
+    <!-- ===================== INERTIAL (minimal, required for URDF validity) ===================== -->
+    <inertial>
+      <origin xyz="0 0 0.0000" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="1.0" ixy="0.0" ixz="0.0" iyy="1.0" iyz="0.0" izz="1.0"/>
+    </inertial>
+
+  </link>
+
+</robot>

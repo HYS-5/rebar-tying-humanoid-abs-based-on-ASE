@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<robot name="building_axes5_10">
+  <material name="slab"><color rgba="0.75 0.75 0.72 1"/></material>
+  <link name="building">
+    <inertial><origin xyz="0 0 0"/><mass value="1000"/><inertia ixx="1" ixy="0" ixz="0" iyy="1" iyz="0" izz="1"/></inertial>
+    <visual name="cd-56"><origin xyz="1.5000 10.0000 -0.0750" rpy="0 0 0"/><geometry><box size="3.0000 5.0000 0.1500"/></geometry><material name="slab"/></visual>
+    <visual name="cd-67"><origin xyz="4.5000 10.0000 -0.0750" rpy="0 0 0"/><geometry><box size="3.0000 5.0000 0.1500"/></geometry><material name="slab"/></visual>
+    <visual name="cd-89"><origin xyz="10.5000 10.0000 -0.0750" rpy="0 0 0"/><geometry><box size="3.0000 5.0000 0.1500"/></geometry><material name="slab"/></visual>
+    <visual name="cd-910"><origin xyz="13.5000 10.0000 -0.0750" rpy="0 0 0"/><geometry><box size="3.0000 5.0000 0.1500"/></geometry><material name="slab"/></visual>
+    <visual name="bc-57"><origin xyz="3.0000 6.2500 -0.0750" rpy="0 0 0"/><geometry><box size="6.0000 2.5000 0.1500"/></geometry><material name="slab"/></visual>
+    <visual name="bc-78"><origin xyz="7.5000 6.5000 -0.0750" rpy="0 0 0"/><geometry><box size="3.0000 3.0000 0.1500"/></geometry><material name="slab"/></visual>
+    <visual name="bc-810"><origin xyz="12.0000 6.2500 -0.0750" rpy="0 0 0"/><geometry><box size="6.0000 2.5000 0.1500"/></geometry><material name="slab"/></visual>
+    <visual name="ab-56"><origin xyz="1.5000 2.5000 -0.0750" rpy="0 0 0"/><geometry><box size="3.0000 5.0000 0.1500"/></geometry><material name="slab"/></visual>
+    <visual name="ab-67"><origin xyz="4.5000 2.5000 -0.0750" rpy="0 0 0"/><geometry><box size="3.0000 5.0000 0.1500"/></geometry><material name="slab"/></visual>
+    <visual name="ab-78"><origin xyz="7.5000 2.5000 -0.0750" rpy="0 0 0"/><geometry><box size="3.0000 5.0000 0.1500"/></geometry><material name="slab"/></visual>
+    <visual name="ab-89"><origin xyz="10.5000 2.5000 -0.0750" rpy="0 0 0"/><geometry><box size="3.0000 5.0000 0.1500"/></geometry><material name="slab"/></visual>
+    <visual name="ab-910"><origin xyz="13.5000 2.5000 -0.0750" rpy="0 0 0"/><geometry><box size="3.0000 5.0000 0.1500"/></geometry><material name="slab"/></visual>
+  </link>
+</robot>

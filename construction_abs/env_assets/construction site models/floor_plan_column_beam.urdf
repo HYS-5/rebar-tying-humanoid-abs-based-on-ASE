@@ -1,0 +1,128 @@
+<?xml version="1.0"?>
+<robot name="building_axes5_10">
+  <material name="column"><color rgba="0.55 0.55 0.58 1"/></material>
+  <material name="beam"><color rgba="0.60 0.45 0.35 1"/></material>
+  <link name="building">
+    <inertial><origin xyz="0 0 0"/><mass value="1000"/><inertia ixx="1" ixy="0" ixz="0" iyy="1" iyz="0" izz="1"/></inertial>
+    <visual name="col_5A"><origin xyz="0.1000 0.10000 1.6510" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry><material name="column"/></visual>
+    <collision name="col_5A"><origin xyz="0.1000 0.1000 1.6500" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry></collision>
+    <visual name="col_5B"><origin xyz="0.1000 5.0000 1.6510" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry><material name="column"/></visual>
+    <collision name="col_5B"><origin xyz="0.1000 5.0000 1.6500" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry></collision>
+    <visual name="col_5C"><origin xyz="0.1000 7.5000 1.6510" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry><material name="column"/></visual>
+    <collision name="col_5C"><origin xyz="0.1000 7.5000 1.6500" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry></collision>
+    <visual name="col_5D"><origin xyz="0.1000 12.4000 1.6510" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry><material name="column"/></visual>
+    <collision name="col_5D"><origin xyz="0.1000 12.4000 1.6500" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry></collision>
+    <visual name="col_6A"><origin xyz="3.0000 0.1000 1.6510" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry><material name="column"/></visual>
+    <collision name="col_6A"><origin xyz="3.0000 0.1000 1.6500" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry></collision>
+    <visual name="col_6B"><origin xyz="3.0000 5.0000 1.6510" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry><material name="column"/></visual>
+    <collision name="col_6B"><origin xyz="3.0000 5.0000 1.6500" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry></collision>
+    <visual name="col_6C"><origin xyz="3.0000 7.5000 1.6510" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry><material name="column"/></visual>
+    <collision name="col_6C"><origin xyz="3.0000 7.5000 1.6500" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry></collision>
+    <visual name="col_6D"><origin xyz="3.0000 12.4000 1.6510" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry><material name="column"/></visual>
+    <collision name="col_6D"><origin xyz="3.0000 12.4000 1.6500" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry></collision>
+    <visual name="col_7A"><origin xyz="6.0000 0.1000 1.6510" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry><material name="column"/></visual>
+    <collision name="col_7A"><origin xyz="6.0000 0.1000 1.6500" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry></collision>
+    <visual name="col_7B"><origin xyz="6.0000 5.0000 1.6510" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry><material name="column"/></visual>
+    <collision name="col_7B"><origin xyz="6.0000 5.0000 1.6500" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry></collision>
+    <visual name="col_7C"><origin xyz="6.0000 7.5000 1.6510" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry><material name="column"/></visual>
+    <collision name="col_7C"><origin xyz="6.0000 7.5000 1.6500" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry></collision>
+    <visual name="col_7D"><origin xyz="6.0000 12.4000 1.6510" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry><material name="column"/></visual>
+    <collision name="col_7D"><origin xyz="6.0000 12.4000 1.6500" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry></collision>
+    <visual name="col_8A"><origin xyz="9.0000 0.1000 1.6510" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry><material name="column"/></visual>
+    <collision name="col_8A"><origin xyz="9.0000 0.1000 1.6500" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry></collision>
+    <visual name="col_8B"><origin xyz="9.0000 5.0000 1.6510" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry><material name="column"/></visual>
+    <collision name="col_8B"><origin xyz="9.0000 5.0000 1.6500" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry></collision>
+    <visual name="col_8C"><origin xyz="9.0000 7.5000 1.6510" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry><material name="column"/></visual>
+    <collision name="col_8C"><origin xyz="9.0000 7.5000 1.6500" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry></collision>
+    <visual name="col_8D"><origin xyz="9.0000 12.4000 1.6510" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry><material name="column"/></visual>
+    <collision name="col_8D"><origin xyz="9.0000 12.4000 1.6500" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry></collision>
+    <visual name="col_9A"><origin xyz="12.0000 0.1000 1.6510" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry><material name="column"/></visual>
+    <collision name="col_9A"><origin xyz="12.0000 0.1000 1.6500" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry></collision>
+    <visual name="col_9B"><origin xyz="12.0000 5.0000 1.6510" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry><material name="column"/></visual>
+    <collision name="col_9B"><origin xyz="12.0000 5.0000 1.6500" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry></collision>
+    <visual name="col_9C"><origin xyz="12.0000 7.5000 1.6510" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry><material name="column"/></visual>
+    <collision name="col_9C"><origin xyz="12.0000 7.5000 1.6500" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry></collision>
+    <visual name="col_9D"><origin xyz="12.0000 12.4000 1.6510" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry><material name="column"/></visual>
+    <collision name="col_9D"><origin xyz="12.0000 12.4000 1.6500" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry></collision>
+    <visual name="col_10A"><origin xyz="14.9000 0.1000 1.6510" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry><material name="column"/></visual>
+    <collision name="col_10A"><origin xyz="14.90000 0.1000 1.6500" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry></collision>
+    <visual name="col_10B"><origin xyz="14.9000 5.0000 1.6510" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry><material name="column"/></visual>
+    <collision name="col_10B"><origin xyz="14.9000 5.0000 1.6500" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry></collision>
+    <visual name="col_10C"><origin xyz="14.9000 7.5000 1.6510" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry><material name="column"/></visual>
+    <collision name="col_10C"><origin xyz="14.9000 7.5000 1.6500" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry></collision>
+    <visual name="col_10D"><origin xyz="14.9000 12.4000 1.6510" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry><material name="column"/></visual>
+    <collision name="col_10D"><origin xyz="14.9000 12.4000 1.6500" rpy="0 0 0"/><geometry><box size="0.4000 0.4000 3.3000"/></geometry></collision>
+    <visual name="beam_A_5-6"><origin xyz="1.5000 0.0 3.2000" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_A_5-6"><origin xyz="1.5000 0.0 3.1980" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry></collision>
+    <visual name="beam_A_6-7"><origin xyz="4.5000 0.0 3.2000" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_A_6-7"><origin xyz="4.5000 0.0 3.1980" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry></collision>
+    <visual name="beam_A_7-8"><origin xyz="7.5000 0.0 3.2000" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_A_7-8"><origin xyz="7.5000 0.0 3.1980" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry></collision>
+    <visual name="beam_A_8-9"><origin xyz="10.5000 0.0 3.2000" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_A_8-9"><origin xyz="10.5000 0.0 3.1980" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry></collision>
+    <visual name="beam_A_9-10"><origin xyz="13.5000 0.0 3.2000" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_A_9-10"><origin xyz="13.5000 0.0 3.1980" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry></collision>
+    <visual name="beam_B_5-6"><origin xyz="1.5000 5.0000 3.2000" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_B_5-6"><origin xyz="1.5000 5.0000 3.1980" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry></collision>
+    <visual name="beam_B_6-7"><origin xyz="4.5000 5.0000 3.2000" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_B_6-7"><origin xyz="4.5000 5.0000 3.1980" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry></collision>
+    <visual name="beam_B_7-8"><origin xyz="7.5000 5.0000 3.2000" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_B_7-8"><origin xyz="7.5000 5.0000 3.1980" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry></collision>
+    <visual name="beam_B_8-9"><origin xyz="10.5000 5.0000 3.2000" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_B_8-9"><origin xyz="10.5000 5.0000 3.1980" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry></collision>
+    <visual name="beam_B_9-10"><origin xyz="13.5000 5.0000 3.2000" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_B_9-10"><origin xyz="13.5000 5.0000 3.1980" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry></collision>
+    <visual name="beam_D_5-6"><origin xyz="1.5000 12.5000 3.2000" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_D_5-6"><origin xyz="1.5000 12.5000 3.1980" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry></collision>
+    <visual name="beam_D_6-7"><origin xyz="4.5000 12.5000 3.2000" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_D_6-7"><origin xyz="4.5000 12.5000 3.1980" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry></collision>
+    <visual name="beam_D_7-8"><origin xyz="7.5000 12.5000 3.2000" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_D_7-8"><origin xyz="7.5000 12.5000 3.1980" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry></collision>
+    <visual name="beam_D_8-9"><origin xyz="10.5000 12.5000 3.2000" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_D_8-9"><origin xyz="10.5000 12.5000 3.1980" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry></collision>
+    <visual name="beam_D_9-10"><origin xyz="13.5000 12.5000 3.2000" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_D_9-10"><origin xyz="13.5000 12.5000 3.1980" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry></collision>
+    <visual name="beam_C_5-6"><origin xyz="1.5000 7.5000 3.2000" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_C_5-6"><origin xyz="1.5000 7.5000 3.1980" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry></collision>
+    <visual name="beam_C_6-7"><origin xyz="4.5000 7.5000 3.2000" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_C_6-7"><origin xyz="4.5000 7.5000 3.1980" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry></collision>
+    <visual name="beam_C_8-9"><origin xyz="10.5000 7.5000 3.2000" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_C_8-9"><origin xyz="10.5000 7.5000 3.1980" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry></collision>
+    <visual name="beam_C_9-10"><origin xyz="13.5000 7.5000 3.2000" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_C_9-10"><origin xyz="13.5000 7.5000 3.1980" rpy="0 0 0"/><geometry><box size="2.6000 0.2000 0.2000"/></geometry></collision>
+    <visual name="beam_5_A-B"><origin xyz="0.0000 2.5000 3.2000" rpy="0 0 0"/><geometry><box size="0.2000 4.6000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_5_A-B"><origin xyz="0.0 2.5000 3.1980" rpy="0 0 0"/><geometry><box size="0.2000 4.6000 0.2000"/></geometry></collision>
+    <visual name="beam_5_B-C"><origin xyz="0.0 6.2500 3.2000" rpy="0 0 0"/><geometry><box size="0.2000 2.1000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_5_B-C"><origin xyz="0.0 6.2500 3.1980" rpy="0 0 0"/><geometry><box size="0.2000 2.1000 0.2000"/></geometry></collision>
+    <visual name="beam_5_C-D"><origin xyz="0.0 10.0000 3.2000" rpy="0 0 0"/><geometry><box size="0.2000 4.6000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_5_C-D"><origin xyz="0.0 10.0000 3.1980" rpy="0 0 0"/><geometry><box size="0.2000 4.6000 0.2000"/></geometry></collision>
+    <visual name="beam_7_A-B"><origin xyz="6.0000 2.5000 3.2000" rpy="0 0 0"/><geometry><box size="0.2000 4.6000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_7_A-B"><origin xyz="6.0000 2.5000 3.1980" rpy="0 0 0"/><geometry><box size="0.2000 4.6000 0.2000"/></geometry></collision>
+    <visual name="beam_7_B-C"><origin xyz="6.0000 6.2500 3.2000" rpy="0 0 0"/><geometry><box size="0.2000 2.1000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_7_B-C"><origin xyz="6.0000 6.2500 3.1980" rpy="0 0 0"/><geometry><box size="0.2000 2.1000 0.2000"/></geometry></collision>
+    <visual name="beam_7_C-D"><origin xyz="6.0000 10.0000 3.2000" rpy="0 0 0"/><geometry><box size="0.2000 4.6000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_7_C-D"><origin xyz="6.0000 10.0000 3.1980" rpy="0 0 0"/><geometry><box size="0.2000 4.6000 0.2000"/></geometry></collision>
+    <visual name="beam_8_A-B"><origin xyz="9.0000 2.5000 3.2000" rpy="0 0 0"/><geometry><box size="0.2000 4.6000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_8_A-B"><origin xyz="9.0000 2.5000 3.1980" rpy="0 0 0"/><geometry><box size="0.2000 4.6000 0.2000"/></geometry></collision>
+    <visual name="beam_8_B-C"><origin xyz="9.0000 6.2500 3.2000" rpy="0 0 0"/><geometry><box size="0.2000 2.1000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_8_B-C"><origin xyz="9.0000 6.2500 3.1980" rpy="0 0 0"/><geometry><box size="0.2000 2.1000 0.2000"/></geometry></collision>
+    <visual name="beam_8_C-D"><origin xyz="9.0000 10.0000 3.2000" rpy="0 0 0"/><geometry><box size="0.2000 4.6000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_8_C-D"><origin xyz="9.0000 10.0000 3.1980" rpy="0 0 0"/><geometry><box size="0.2000 4.6000 0.2000"/></geometry></collision>
+    <visual name="beam_10_A-B"><origin xyz="15.0 2.5000 3.2000" rpy="0 0 0"/><geometry><box size="0.2000 4.6000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_10_A-B"><origin xyz="15.0 2.5000 3.1980" rpy="0 0 0"/><geometry><box size="0.2000 4.6000 0.2000"/></geometry></collision>
+    <visual name="beam_10_B-C"><origin xyz="15.0 6.2500 3.2000" rpy="0 0 0"/><geometry><box size="0.2000 2.1000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_10_B-C"><origin xyz="15.0 6.2500 3.1980" rpy="0 0 0"/><geometry><box size="0.2000 2.1000 0.2000"/></geometry></collision>
+    <visual name="beam_10_C-D"><origin xyz="15.000 10.0000 3.2000" rpy="0 0 0"/><geometry><box size="0.2000 4.6000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_10_C-D"><origin xyz="15.000 10.0000 3.1980" rpy="0 0 0"/><geometry><box size="0.2000 4.6000 0.2000"/></geometry></collision>
+    <visual name="beam_6_A-B"><origin xyz="3.0000 2.5000 3.2000" rpy="0 0 0"/><geometry><box size="0.2000 4.6000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_6_A-B"><origin xyz="3.0000 2.5000 3.1980" rpy="0 0 0"/><geometry><box size="0.2000 4.6000 0.2000"/></geometry></collision>
+    <visual name="beam_6_C-D"><origin xyz="3.0000 10.0000 3.2000" rpy="0 0 0"/><geometry><box size="0.2000 4.6000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_6_C-D"><origin xyz="3.0000 10.0000 3.1980" rpy="0 0 0"/><geometry><box size="0.2000 4.6000 0.2000"/></geometry></collision>
+    <visual name="beam_9_A-B"><origin xyz="12.0000 2.5000 3.2000" rpy="0 0 0"/><geometry><box size="0.2000 4.6000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_9_A-B"><origin xyz="12.0000 2.5000 3.1980" rpy="0 0 0"/><geometry><box size="0.2000 4.6000 0.2000"/></geometry></collision>
+    <visual name="beam_9_C-D"><origin xyz="12.0000 10.0000 3.2000" rpy="0 0 0"/><geometry><box size="0.2000 4.6000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_9_C-D"><origin xyz="12.0000 10.0000 3.1980" rpy="0 0 0"/><geometry><box size="0.2000 4.6000 0.2000"/></geometry></collision>
+    <visual name="beam_stair_7-8"><origin xyz="7.5000 7.9000 3.2000" rpy="0 0 0"/><geometry><box size="2.8000 0.2000 0.2000"/></geometry><material name="beam"/></visual>
+    <collision name="beam_stair_7-8"><origin xyz="7.5000 7.9000 3.1980" rpy="0 0 0"/><geometry><box size="2.8000 0.2000 0.2000"/></geometry></collision>
+  </link>
+</robot>

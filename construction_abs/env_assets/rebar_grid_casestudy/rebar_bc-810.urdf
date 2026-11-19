@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<robot name="rebar_ab-56">
+  <material name="B1"><color rgba="0.45 0.30 0.20 1"/></material>
+  <material name="B2"><color rgba="0.55 0.38 0.26 1"/></material>
+  <material name="T1"><color rgba="0.65 0.32 0.22 1"/></material>
+  <material name="T2"><color rgba="0.72 0.42 0.28 1"/></material>
+  <link name="rebar_mat">
+    <visual name="B1_000"><origin xyz="0.00000 -1.25000 -0.00565" rpy="0.00000 1.57080 0.00000"/><geometry><cylinder radius="0.00565" length="6.0000"/></geometry><material name="B1"/></visual>
+    <visual name="B1_001"><origin xyz="0.00000 -0.75000 -0.00565" rpy="0.00000 1.57080 0.00000"/><geometry><cylinder radius="0.00565" length="6.0000"/></geometry><material name="B1"/></visual>
+    <visual name="B1_002"><origin xyz="0.00000 -0.25000 -0.00565" rpy="0.00000 1.57080 0.00000"/><geometry><cylinder radius="0.00565" length="6.0000"/></geometry><material name="B1"/></visual>
+    <visual name="B1_003"><origin xyz="0.00000 0.25000 -0.00565" rpy="0.00000 1.57080 0.00000"/><geometry><cylinder radius="0.00565" length="6.0000"/></geometry><material name="B1"/></visual>
+    <visual name="B1_004"><origin xyz="0.00000 0.75000 -0.00565" rpy="0.00000 1.57080 0.00000"/><geometry><cylinder radius="0.00565" length="6.0000"/></geometry><material name="B1"/></visual>
+    <visual name="B1_005"><origin xyz="0.00000 1.25000 -0.00565" rpy="0.00000 1.57080 0.00000"/><geometry><cylinder radius="0.00565" length="6.0000"/></geometry><material name="B1"/></visual>
+
+
+    <visual name="B2_018"><origin xyz="-3.00000 0.00000 0.00565" rpy="1.57080 0.00000 0.00000"/><geometry><cylinder radius="0.00565" length="2.5000"/></geometry><material name="B2"/></visual>
+    <visual name="B2_019"><origin xyz="-2.50000 0.00000 0.00565" rpy="1.57080 0.00000 0.00000"/><geometry><cylinder radius="0.00565" length="2.5000"/></geometry><material name="B2"/></visual>
+    <visual name="B2_020"><origin xyz="-2.00000 0.00000 0.00565" rpy="1.57080 0.00000 0.00000"/><geometry><cylinder radius="0.00565" length="2.5000"/></geometry><material name="B2"/></visual>
+
+    <visual name="B2_021"><origin xyz="-1.50000 0.00000 0.00565" rpy="1.57080 0.00000 0.00000"/><geometry><cylinder radius="0.00565" length="2.5000"/></geometry><material name="B2"/></visual>
+    <visual name="B2_022"><origin xyz="-1.00000 0.00000 0.00565" rpy="1.57080 0.00000 0.00000"/><geometry><cylinder radius="0.00565" length="2.5000"/></geometry><material name="B2"/></visual>
+    <visual name="B2_023"><origin xyz="-0.50000 0.00000 0.00565" rpy="1.57080 0.00000 0.00000"/><geometry><cylinder radius="0.00565" length="2.5000"/></geometry><material name="B2"/></visual>
+    <visual name="B2_024"><origin xyz="0.00000 0.00000 0.00565" rpy="1.57080 0.00000 0.00000"/><geometry><cylinder radius="0.00565" length="2.5000"/></geometry><material name="B2"/></visual>
+    <visual name="B2_025"><origin xyz="0.50000 0.00000 0.00565" rpy="1.57080 0.00000 0.00000"/><geometry><cylinder radius="0.00565" length="2.5000"/></geometry><material name="B2"/></visual>
+    <visual name="B2_026"><origin xyz="1.00000 0.00000 0.00565" rpy="1.57080 0.00000 0.00000"/><geometry><cylinder radius="0.00565" length="2.5000"/></geometry><material name="B2"/></visual>
+    <visual name="B2_027"><origin xyz="1.50000 0.00000 0.00565" rpy="1.57080 0.00000 0.00000"/><geometry><cylinder radius="0.00565" length="2.5000"/></geometry><material name="B2"/></visual>
+
+    <visual name="B2_028"><origin xyz="3.00000 0.00000 0.00565" rpy="1.57080 0.00000 0.00000"/><geometry><cylinder radius="0.00565" length="2.5000"/></geometry><material name="B2"/></visual>
+    <visual name="B2_029"><origin xyz="2.50000 0.00000 0.00565" rpy="1.57080 0.00000 0.00000"/><geometry><cylinder radius="0.00565" length="2.5000"/></geometry><material name="B2"/></visual>
+    <visual name="B2_030"><origin xyz="2.00000 0.00000 0.00565" rpy="1.57080 0.00000 0.00000"/><geometry><cylinder radius="0.00565" length="2.5000"/></geometry><material name="B2"/></visual>
+
+  </link>
+</robot>

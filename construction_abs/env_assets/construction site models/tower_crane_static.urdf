@@ -1,0 +1,2017 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="tower_crane_static">
+  <material name="concrete">
+    <color rgba="0.62 0.62 0.60 1" />
+  </material>
+  <material name="steel">
+    <color rgba="0.40 0.42 0.45 1" />
+  </material>
+  <material name="crane">
+    <color rgba="0.95 0.75 0.10 1" />
+  </material>
+  <material name="cab">
+    <color rgba="0.20 0.35 0.55 1" />
+  </material>
+  <material name="tie">
+    <color rgba="0.15 0.15 0.15 1" />
+  </material>
+  <material name="hook">
+    <color rgba="0.90 0.20 0.10 1" />
+  </material>
+  <link name="crane_static">
+    <inertial>
+      <origin xyz="0 0 12" />
+      <mass value="85700" />
+      <inertia ixx="3170000.0" ixy="0" ixz="0" iyy="3170000.0" iyz="0" izz="90000.0" />
+    </inertial>
+    <visual name="foundation">
+      <origin xyz="0.0000 0.0000 -0.6000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="6.0000 6.0000 1.2000" />
+      </geometry>
+      <material name="concrete" />
+    </visual>
+    <collision name="foundation">
+      <origin xyz="0.0000 0.0000 -0.6000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="6.0000 6.0000 1.2000" />
+      </geometry>
+    </collision>
+    <visual name="mast_chord_0">
+      <origin xyz="0.7200 0.7200 11.5000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.1600 0.1600 23.0000" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_chord_0">
+      <origin xyz="0.7200 0.7200 11.5000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.1600 0.1600 23.0000" />
+      </geometry>
+    </collision>
+    <visual name="mast_chord_1">
+      <origin xyz="-0.7200 0.7200 11.5000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.1600 0.1600 23.0000" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_chord_1">
+      <origin xyz="-0.7200 0.7200 11.5000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.1600 0.1600 23.0000" />
+      </geometry>
+    </collision>
+    <visual name="mast_chord_2">
+      <origin xyz="-0.7200 -0.7200 11.5000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.1600 0.1600 23.0000" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_chord_2">
+      <origin xyz="-0.7200 -0.7200 11.5000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.1600 0.1600 23.0000" />
+      </geometry>
+    </collision>
+    <visual name="mast_chord_3">
+      <origin xyz="0.7200 -0.7200 11.5000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.1600 0.1600 23.0000" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_chord_3">
+      <origin xyz="0.7200 -0.7200 11.5000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.1600 0.1600 23.0000" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_0_0">
+      <origin xyz="0.0000 0.7200 0.0000" rpy="0.0000 -0.0000 3.1416" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_0_0">
+      <origin xyz="0.0000 0.7200 0.0000" rpy="0.0000 -0.0000 3.1416" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_0_0">
+      <origin xyz="0.0000 0.7200 1.2500" rpy="0.0000 -1.0482 3.1416" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_0_0">
+      <origin xyz="0.0000 0.7200 1.2500" rpy="0.0000 -1.0482 3.1416" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_0_1">
+      <origin xyz="-0.7200 0.0000 0.0000" rpy="0.0000 -0.0000 -1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_0_1">
+      <origin xyz="-0.7200 0.0000 0.0000" rpy="0.0000 -0.0000 -1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_0_1">
+      <origin xyz="-0.7200 0.0000 1.2500" rpy="0.0000 -1.0482 -1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_0_1">
+      <origin xyz="-0.7200 0.0000 1.2500" rpy="0.0000 -1.0482 -1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_0_2">
+      <origin xyz="0.0000 -0.7200 0.0000" rpy="0.0000 -0.0000 0.0000" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_0_2">
+      <origin xyz="0.0000 -0.7200 0.0000" rpy="0.0000 -0.0000 0.0000" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_0_2">
+      <origin xyz="0.0000 -0.7200 1.2500" rpy="0.0000 -1.0482 0.0000" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_0_2">
+      <origin xyz="0.0000 -0.7200 1.2500" rpy="0.0000 -1.0482 0.0000" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_0_3">
+      <origin xyz="0.7200 0.0000 0.0000" rpy="0.0000 -0.0000 1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_0_3">
+      <origin xyz="0.7200 0.0000 0.0000" rpy="0.0000 -0.0000 1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_0_3">
+      <origin xyz="0.7200 0.0000 1.2500" rpy="0.0000 -1.0482 1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_0_3">
+      <origin xyz="0.7200 0.0000 1.2500" rpy="0.0000 -1.0482 1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_1_0">
+      <origin xyz="0.0000 0.7200 2.5000" rpy="0.0000 -0.0000 3.1416" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_1_0">
+      <origin xyz="0.0000 0.7200 2.5000" rpy="0.0000 -0.0000 3.1416" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_1_0">
+      <origin xyz="0.0000 0.7200 3.7500" rpy="0.0000 -1.0482 0.0000" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_1_0">
+      <origin xyz="0.0000 0.7200 3.7500" rpy="0.0000 -1.0482 0.0000" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_1_1">
+      <origin xyz="-0.7200 0.0000 2.5000" rpy="0.0000 -0.0000 -1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_1_1">
+      <origin xyz="-0.7200 0.0000 2.5000" rpy="0.0000 -0.0000 -1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_1_1">
+      <origin xyz="-0.7200 0.0000 3.7500" rpy="0.0000 -1.0482 1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_1_1">
+      <origin xyz="-0.7200 0.0000 3.7500" rpy="0.0000 -1.0482 1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_1_2">
+      <origin xyz="0.0000 -0.7200 2.5000" rpy="0.0000 -0.0000 0.0000" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_1_2">
+      <origin xyz="0.0000 -0.7200 2.5000" rpy="0.0000 -0.0000 0.0000" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_1_2">
+      <origin xyz="0.0000 -0.7200 3.7500" rpy="0.0000 -1.0482 3.1416" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_1_2">
+      <origin xyz="0.0000 -0.7200 3.7500" rpy="0.0000 -1.0482 3.1416" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_1_3">
+      <origin xyz="0.7200 0.0000 2.5000" rpy="0.0000 -0.0000 1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_1_3">
+      <origin xyz="0.7200 0.0000 2.5000" rpy="0.0000 -0.0000 1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_1_3">
+      <origin xyz="0.7200 0.0000 3.7500" rpy="0.0000 -1.0482 -1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_1_3">
+      <origin xyz="0.7200 0.0000 3.7500" rpy="0.0000 -1.0482 -1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_2_0">
+      <origin xyz="0.0000 0.7200 5.0000" rpy="0.0000 -0.0000 3.1416" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_2_0">
+      <origin xyz="0.0000 0.7200 5.0000" rpy="0.0000 -0.0000 3.1416" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_2_0">
+      <origin xyz="0.0000 0.7200 6.2500" rpy="0.0000 -1.0482 3.1416" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_2_0">
+      <origin xyz="0.0000 0.7200 6.2500" rpy="0.0000 -1.0482 3.1416" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_2_1">
+      <origin xyz="-0.7200 0.0000 5.0000" rpy="0.0000 -0.0000 -1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_2_1">
+      <origin xyz="-0.7200 0.0000 5.0000" rpy="0.0000 -0.0000 -1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_2_1">
+      <origin xyz="-0.7200 0.0000 6.2500" rpy="0.0000 -1.0482 -1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_2_1">
+      <origin xyz="-0.7200 0.0000 6.2500" rpy="0.0000 -1.0482 -1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_2_2">
+      <origin xyz="0.0000 -0.7200 5.0000" rpy="0.0000 -0.0000 0.0000" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_2_2">
+      <origin xyz="0.0000 -0.7200 5.0000" rpy="0.0000 -0.0000 0.0000" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_2_2">
+      <origin xyz="0.0000 -0.7200 6.2500" rpy="0.0000 -1.0482 0.0000" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_2_2">
+      <origin xyz="0.0000 -0.7200 6.2500" rpy="0.0000 -1.0482 0.0000" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_2_3">
+      <origin xyz="0.7200 0.0000 5.0000" rpy="0.0000 -0.0000 1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_2_3">
+      <origin xyz="0.7200 0.0000 5.0000" rpy="0.0000 -0.0000 1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_2_3">
+      <origin xyz="0.7200 0.0000 6.2500" rpy="0.0000 -1.0482 1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_2_3">
+      <origin xyz="0.7200 0.0000 6.2500" rpy="0.0000 -1.0482 1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_3_0">
+      <origin xyz="0.0000 0.7200 7.5000" rpy="0.0000 -0.0000 3.1416" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_3_0">
+      <origin xyz="0.0000 0.7200 7.5000" rpy="0.0000 -0.0000 3.1416" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_3_0">
+      <origin xyz="0.0000 0.7200 8.7500" rpy="0.0000 -1.0482 0.0000" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_3_0">
+      <origin xyz="0.0000 0.7200 8.7500" rpy="0.0000 -1.0482 0.0000" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_3_1">
+      <origin xyz="-0.7200 0.0000 7.5000" rpy="0.0000 -0.0000 -1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_3_1">
+      <origin xyz="-0.7200 0.0000 7.5000" rpy="0.0000 -0.0000 -1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_3_1">
+      <origin xyz="-0.7200 0.0000 8.7500" rpy="0.0000 -1.0482 1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_3_1">
+      <origin xyz="-0.7200 0.0000 8.7500" rpy="0.0000 -1.0482 1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_3_2">
+      <origin xyz="0.0000 -0.7200 7.5000" rpy="0.0000 -0.0000 0.0000" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_3_2">
+      <origin xyz="0.0000 -0.7200 7.5000" rpy="0.0000 -0.0000 0.0000" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_3_2">
+      <origin xyz="0.0000 -0.7200 8.7500" rpy="0.0000 -1.0482 3.1416" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_3_2">
+      <origin xyz="0.0000 -0.7200 8.7500" rpy="0.0000 -1.0482 3.1416" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_3_3">
+      <origin xyz="0.7200 0.0000 7.5000" rpy="0.0000 -0.0000 1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_3_3">
+      <origin xyz="0.7200 0.0000 7.5000" rpy="0.0000 -0.0000 1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_3_3">
+      <origin xyz="0.7200 0.0000 8.7500" rpy="0.0000 -1.0482 -1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_3_3">
+      <origin xyz="0.7200 0.0000 8.7500" rpy="0.0000 -1.0482 -1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_4_0">
+      <origin xyz="0.0000 0.7200 10.0000" rpy="0.0000 -0.0000 3.1416" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_4_0">
+      <origin xyz="0.0000 0.7200 10.0000" rpy="0.0000 -0.0000 3.1416" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_4_0">
+      <origin xyz="0.0000 0.7200 11.2500" rpy="0.0000 -1.0482 3.1416" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_4_0">
+      <origin xyz="0.0000 0.7200 11.2500" rpy="0.0000 -1.0482 3.1416" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_4_1">
+      <origin xyz="-0.7200 0.0000 10.0000" rpy="0.0000 -0.0000 -1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_4_1">
+      <origin xyz="-0.7200 0.0000 10.0000" rpy="0.0000 -0.0000 -1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_4_1">
+      <origin xyz="-0.7200 0.0000 11.2500" rpy="0.0000 -1.0482 -1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_4_1">
+      <origin xyz="-0.7200 0.0000 11.2500" rpy="0.0000 -1.0482 -1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_4_2">
+      <origin xyz="0.0000 -0.7200 10.0000" rpy="0.0000 -0.0000 0.0000" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_4_2">
+      <origin xyz="0.0000 -0.7200 10.0000" rpy="0.0000 -0.0000 0.0000" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_4_2">
+      <origin xyz="0.0000 -0.7200 11.2500" rpy="0.0000 -1.0482 0.0000" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_4_2">
+      <origin xyz="0.0000 -0.7200 11.2500" rpy="0.0000 -1.0482 0.0000" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_4_3">
+      <origin xyz="0.7200 0.0000 10.0000" rpy="0.0000 -0.0000 1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_4_3">
+      <origin xyz="0.7200 0.0000 10.0000" rpy="0.0000 -0.0000 1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_4_3">
+      <origin xyz="0.7200 0.0000 11.2500" rpy="0.0000 -1.0482 1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_4_3">
+      <origin xyz="0.7200 0.0000 11.2500" rpy="0.0000 -1.0482 1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_5_0">
+      <origin xyz="0.0000 0.7200 12.5000" rpy="0.0000 -0.0000 3.1416" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_5_0">
+      <origin xyz="0.0000 0.7200 12.5000" rpy="0.0000 -0.0000 3.1416" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_5_0">
+      <origin xyz="0.0000 0.7200 13.7500" rpy="0.0000 -1.0482 0.0000" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_5_0">
+      <origin xyz="0.0000 0.7200 13.7500" rpy="0.0000 -1.0482 0.0000" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_5_1">
+      <origin xyz="-0.7200 0.0000 12.5000" rpy="0.0000 -0.0000 -1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_5_1">
+      <origin xyz="-0.7200 0.0000 12.5000" rpy="0.0000 -0.0000 -1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_5_1">
+      <origin xyz="-0.7200 0.0000 13.7500" rpy="0.0000 -1.0482 1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_5_1">
+      <origin xyz="-0.7200 0.0000 13.7500" rpy="0.0000 -1.0482 1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_5_2">
+      <origin xyz="0.0000 -0.7200 12.5000" rpy="0.0000 -0.0000 0.0000" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_5_2">
+      <origin xyz="0.0000 -0.7200 12.5000" rpy="0.0000 -0.0000 0.0000" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_5_2">
+      <origin xyz="0.0000 -0.7200 13.7500" rpy="0.0000 -1.0482 3.1416" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_5_2">
+      <origin xyz="0.0000 -0.7200 13.7500" rpy="0.0000 -1.0482 3.1416" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_5_3">
+      <origin xyz="0.7200 0.0000 12.5000" rpy="0.0000 -0.0000 1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_5_3">
+      <origin xyz="0.7200 0.0000 12.5000" rpy="0.0000 -0.0000 1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_5_3">
+      <origin xyz="0.7200 0.0000 13.7500" rpy="0.0000 -1.0482 -1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_5_3">
+      <origin xyz="0.7200 0.0000 13.7500" rpy="0.0000 -1.0482 -1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_6_0">
+      <origin xyz="0.0000 0.7200 15.0000" rpy="0.0000 -0.0000 3.1416" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_6_0">
+      <origin xyz="0.0000 0.7200 15.0000" rpy="0.0000 -0.0000 3.1416" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_6_0">
+      <origin xyz="0.0000 0.7200 16.2500" rpy="0.0000 -1.0482 3.1416" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_6_0">
+      <origin xyz="0.0000 0.7200 16.2500" rpy="0.0000 -1.0482 3.1416" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_6_1">
+      <origin xyz="-0.7200 0.0000 15.0000" rpy="0.0000 -0.0000 -1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_6_1">
+      <origin xyz="-0.7200 0.0000 15.0000" rpy="0.0000 -0.0000 -1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_6_1">
+      <origin xyz="-0.7200 0.0000 16.2500" rpy="0.0000 -1.0482 -1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_6_1">
+      <origin xyz="-0.7200 0.0000 16.2500" rpy="0.0000 -1.0482 -1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_6_2">
+      <origin xyz="0.0000 -0.7200 15.0000" rpy="0.0000 -0.0000 0.0000" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_6_2">
+      <origin xyz="0.0000 -0.7200 15.0000" rpy="0.0000 -0.0000 0.0000" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_6_2">
+      <origin xyz="0.0000 -0.7200 16.2500" rpy="0.0000 -1.0482 0.0000" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_6_2">
+      <origin xyz="0.0000 -0.7200 16.2500" rpy="0.0000 -1.0482 0.0000" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_6_3">
+      <origin xyz="0.7200 0.0000 15.0000" rpy="0.0000 -0.0000 1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_6_3">
+      <origin xyz="0.7200 0.0000 15.0000" rpy="0.0000 -0.0000 1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_6_3">
+      <origin xyz="0.7200 0.0000 16.2500" rpy="0.0000 -1.0482 1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_6_3">
+      <origin xyz="0.7200 0.0000 16.2500" rpy="0.0000 -1.0482 1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_7_0">
+      <origin xyz="0.0000 0.7200 17.5000" rpy="0.0000 -0.0000 3.1416" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_7_0">
+      <origin xyz="0.0000 0.7200 17.5000" rpy="0.0000 -0.0000 3.1416" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_7_0">
+      <origin xyz="0.0000 0.7200 18.7500" rpy="0.0000 -1.0482 0.0000" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_7_0">
+      <origin xyz="0.0000 0.7200 18.7500" rpy="0.0000 -1.0482 0.0000" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_7_1">
+      <origin xyz="-0.7200 0.0000 17.5000" rpy="0.0000 -0.0000 -1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_7_1">
+      <origin xyz="-0.7200 0.0000 17.5000" rpy="0.0000 -0.0000 -1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_7_1">
+      <origin xyz="-0.7200 0.0000 18.7500" rpy="0.0000 -1.0482 1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_7_1">
+      <origin xyz="-0.7200 0.0000 18.7500" rpy="0.0000 -1.0482 1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_7_2">
+      <origin xyz="0.0000 -0.7200 17.5000" rpy="0.0000 -0.0000 0.0000" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_7_2">
+      <origin xyz="0.0000 -0.7200 17.5000" rpy="0.0000 -0.0000 0.0000" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_7_2">
+      <origin xyz="0.0000 -0.7200 18.7500" rpy="0.0000 -1.0482 3.1416" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_7_2">
+      <origin xyz="0.0000 -0.7200 18.7500" rpy="0.0000 -1.0482 3.1416" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_7_3">
+      <origin xyz="0.7200 0.0000 17.5000" rpy="0.0000 -0.0000 1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_7_3">
+      <origin xyz="0.7200 0.0000 17.5000" rpy="0.0000 -0.0000 1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_7_3">
+      <origin xyz="0.7200 0.0000 18.7500" rpy="0.0000 -1.0482 -1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_7_3">
+      <origin xyz="0.7200 0.0000 18.7500" rpy="0.0000 -1.0482 -1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_8_0">
+      <origin xyz="0.0000 0.7200 20.0000" rpy="0.0000 -0.0000 3.1416" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_8_0">
+      <origin xyz="0.0000 0.7200 20.0000" rpy="0.0000 -0.0000 3.1416" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_8_0">
+      <origin xyz="0.0000 0.7200 21.2500" rpy="0.0000 -1.0482 3.1416" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_8_0">
+      <origin xyz="0.0000 0.7200 21.2500" rpy="0.0000 -1.0482 3.1416" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_8_1">
+      <origin xyz="-0.7200 0.0000 20.0000" rpy="0.0000 -0.0000 -1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_8_1">
+      <origin xyz="-0.7200 0.0000 20.0000" rpy="0.0000 -0.0000 -1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_8_1">
+      <origin xyz="-0.7200 0.0000 21.2500" rpy="0.0000 -1.0482 -1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_8_1">
+      <origin xyz="-0.7200 0.0000 21.2500" rpy="0.0000 -1.0482 -1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_8_2">
+      <origin xyz="0.0000 -0.7200 20.0000" rpy="0.0000 -0.0000 0.0000" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_8_2">
+      <origin xyz="0.0000 -0.7200 20.0000" rpy="0.0000 -0.0000 0.0000" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_8_2">
+      <origin xyz="0.0000 -0.7200 21.2500" rpy="0.0000 -1.0482 0.0000" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_8_2">
+      <origin xyz="0.0000 -0.7200 21.2500" rpy="0.0000 -1.0482 0.0000" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_8_3">
+      <origin xyz="0.7200 0.0000 20.0000" rpy="0.0000 -0.0000 1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_8_3">
+      <origin xyz="0.7200 0.0000 20.0000" rpy="0.0000 -0.0000 1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_d_8_3">
+      <origin xyz="0.7200 0.0000 21.2500" rpy="0.0000 -1.0482 1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_d_8_3">
+      <origin xyz="0.7200 0.0000 21.2500" rpy="0.0000 -1.0482 1.5708" />
+      <geometry>
+        <box size="2.8851 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_9_0">
+      <origin xyz="0.0000 0.7200 22.5000" rpy="0.0000 -0.0000 3.1416" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_9_0">
+      <origin xyz="0.0000 0.7200 22.5000" rpy="0.0000 -0.0000 3.1416" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_9_1">
+      <origin xyz="-0.7200 0.0000 22.5000" rpy="0.0000 -0.0000 -1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_9_1">
+      <origin xyz="-0.7200 0.0000 22.5000" rpy="0.0000 -0.0000 -1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_9_2">
+      <origin xyz="0.0000 -0.7200 22.5000" rpy="0.0000 -0.0000 0.0000" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_9_2">
+      <origin xyz="0.0000 -0.7200 22.5000" rpy="0.0000 -0.0000 0.0000" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="mast_h_9_3">
+      <origin xyz="0.7200 0.0000 22.5000" rpy="0.0000 -0.0000 1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="mast_h_9_3">
+      <origin xyz="0.7200 0.0000 22.5000" rpy="0.0000 -0.0000 1.5708" />
+      <geometry>
+        <box size="1.4400 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="slew_ring_fixed">
+      <origin xyz="0.0000 0.0000 23.2000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="2.2000 2.2000 0.4000" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="slew_ring_fixed">
+      <origin xyz="0.0000 0.0000 23.2000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="2.2000 2.2000 0.4000" />
+      </geometry>
+    </collision>
+    <visual name="turntable">
+      <origin xyz="0.0000 0.0000 23.7000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="2.4000 2.4000 0.6000" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="turntable">
+      <origin xyz="0.0000 0.0000 23.7000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="2.4000 2.4000 0.6000" />
+      </geometry>
+    </collision>
+    <visual name="cab">
+      <origin xyz="1.4000 1.8000 24.6000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="2.0000 1.6000 2.2000" />
+      </geometry>
+      <material name="cab" />
+    </visual>
+    <collision name="cab">
+      <origin xyz="1.4000 1.8000 24.6000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="2.0000 1.6000 2.2000" />
+      </geometry>
+    </collision>
+    <visual name="head_post_0">
+      <origin xyz="0.7200 0.7200 25.2500" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.1600 0.1600 2.5000" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="head_post_0">
+      <origin xyz="0.7200 0.7200 25.2500" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.1600 0.1600 2.5000" />
+      </geometry>
+    </collision>
+    <visual name="head_leg_0">
+      <origin xyz="0.3600 0.3600 28.7500" rpy="0.0000 -1.3483 -2.3562" />
+      <geometry>
+        <box size="4.6138 0.1600 0.1600" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="head_leg_0">
+      <origin xyz="0.3600 0.3600 28.7500" rpy="0.0000 -1.3483 -2.3562" />
+      <geometry>
+        <box size="4.6138 0.1600 0.1600" />
+      </geometry>
+    </collision>
+    <visual name="head_post_1">
+      <origin xyz="-0.7200 0.7200 25.2500" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.1600 0.1600 2.5000" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="head_post_1">
+      <origin xyz="-0.7200 0.7200 25.2500" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.1600 0.1600 2.5000" />
+      </geometry>
+    </collision>
+    <visual name="head_leg_1">
+      <origin xyz="-0.3600 0.3600 28.7500" rpy="0.0000 -1.3483 -0.7854" />
+      <geometry>
+        <box size="4.6138 0.1600 0.1600" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="head_leg_1">
+      <origin xyz="-0.3600 0.3600 28.7500" rpy="0.0000 -1.3483 -0.7854" />
+      <geometry>
+        <box size="4.6138 0.1600 0.1600" />
+      </geometry>
+    </collision>
+    <visual name="head_post_2">
+      <origin xyz="-0.7200 -0.7200 25.2500" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.1600 0.1600 2.5000" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="head_post_2">
+      <origin xyz="-0.7200 -0.7200 25.2500" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.1600 0.1600 2.5000" />
+      </geometry>
+    </collision>
+    <visual name="head_leg_2">
+      <origin xyz="-0.3600 -0.3600 28.7500" rpy="0.0000 -1.3483 0.7854" />
+      <geometry>
+        <box size="4.6138 0.1600 0.1600" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="head_leg_2">
+      <origin xyz="-0.3600 -0.3600 28.7500" rpy="0.0000 -1.3483 0.7854" />
+      <geometry>
+        <box size="4.6138 0.1600 0.1600" />
+      </geometry>
+    </collision>
+    <visual name="head_post_3">
+      <origin xyz="0.7200 -0.7200 25.2500" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.1600 0.1600 2.5000" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="head_post_3">
+      <origin xyz="0.7200 -0.7200 25.2500" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.1600 0.1600 2.5000" />
+      </geometry>
+    </collision>
+    <visual name="head_leg_3">
+      <origin xyz="0.3600 -0.3600 28.7500" rpy="0.0000 -1.3483 2.3562" />
+      <geometry>
+        <box size="4.6138 0.1600 0.1600" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="head_leg_3">
+      <origin xyz="0.3600 -0.3600 28.7500" rpy="0.0000 -1.3483 2.3562" />
+      <geometry>
+        <box size="4.6138 0.1600 0.1600" />
+      </geometry>
+    </collision>
+    <visual name="apex">
+      <origin xyz="0.0000 0.0000 31.0000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.6000 0.6000 0.6000" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="apex">
+      <origin xyz="0.0000 0.0000 31.0000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.6000 0.6000 0.6000" />
+      </geometry>
+    </collision>
+    <visual name="jib_bottom_L">
+      <origin xyz="15.4000 0.6000 25.0700" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="29.2000 0.1400 0.1400" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_bottom_L">
+      <origin xyz="15.4000 0.6000 25.0700" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="29.2000 0.1400 0.1400" />
+      </geometry>
+    </collision>
+    <visual name="jib_bottom_R">
+      <origin xyz="15.4000 -0.6000 25.0700" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="29.2000 0.1400 0.1400" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_bottom_R">
+      <origin xyz="15.4000 -0.6000 25.0700" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="29.2000 0.1400 0.1400" />
+      </geometry>
+    </collision>
+    <visual name="jib_top">
+      <origin xyz="14.9000 0.0000 26.4300" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="28.2000 0.1400 0.1400" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_top">
+      <origin xyz="14.9000 0.0000 26.4300" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="28.2000 0.1400 0.1400" />
+      </geometry>
+    </collision>
+    <visual name="jib_cross_0">
+      <origin xyz="0.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_cross_0">
+      <origin xyz="0.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagL_0">
+      <origin xyz="1.8000 0.3000 25.7500" rpy="0.0000 -0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagL_0">
+      <origin xyz="1.8000 0.3000 25.7500" rpy="0.0000 -0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagR_0">
+      <origin xyz="1.8000 -0.3000 25.7500" rpy="0.0000 -0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagR_0">
+      <origin xyz="1.8000 -0.3000 25.7500" rpy="0.0000 -0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_cross_1">
+      <origin xyz="2.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_cross_1">
+      <origin xyz="2.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagL_1">
+      <origin xyz="3.8000 0.3000 25.7500" rpy="0.0000 0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagL_1">
+      <origin xyz="3.8000 0.3000 25.7500" rpy="0.0000 0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagR_1">
+      <origin xyz="3.8000 -0.3000 25.7500" rpy="0.0000 0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagR_1">
+      <origin xyz="3.8000 -0.3000 25.7500" rpy="0.0000 0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_cross_2">
+      <origin xyz="4.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_cross_2">
+      <origin xyz="4.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagL_2">
+      <origin xyz="5.8000 0.3000 25.7500" rpy="0.0000 -0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagL_2">
+      <origin xyz="5.8000 0.3000 25.7500" rpy="0.0000 -0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagR_2">
+      <origin xyz="5.8000 -0.3000 25.7500" rpy="0.0000 -0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagR_2">
+      <origin xyz="5.8000 -0.3000 25.7500" rpy="0.0000 -0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_cross_3">
+      <origin xyz="6.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_cross_3">
+      <origin xyz="6.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagL_3">
+      <origin xyz="7.8000 0.3000 25.7500" rpy="0.0000 0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagL_3">
+      <origin xyz="7.8000 0.3000 25.7500" rpy="0.0000 0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagR_3">
+      <origin xyz="7.8000 -0.3000 25.7500" rpy="0.0000 0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagR_3">
+      <origin xyz="7.8000 -0.3000 25.7500" rpy="0.0000 0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_cross_4">
+      <origin xyz="8.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_cross_4">
+      <origin xyz="8.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagL_4">
+      <origin xyz="9.8000 0.3000 25.7500" rpy="0.0000 -0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagL_4">
+      <origin xyz="9.8000 0.3000 25.7500" rpy="0.0000 -0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagR_4">
+      <origin xyz="9.8000 -0.3000 25.7500" rpy="0.0000 -0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagR_4">
+      <origin xyz="9.8000 -0.3000 25.7500" rpy="0.0000 -0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_cross_5">
+      <origin xyz="10.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_cross_5">
+      <origin xyz="10.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagL_5">
+      <origin xyz="11.8000 0.3000 25.7500" rpy="0.0000 0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagL_5">
+      <origin xyz="11.8000 0.3000 25.7500" rpy="0.0000 0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagR_5">
+      <origin xyz="11.8000 -0.3000 25.7500" rpy="0.0000 0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagR_5">
+      <origin xyz="11.8000 -0.3000 25.7500" rpy="0.0000 0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_cross_6">
+      <origin xyz="12.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_cross_6">
+      <origin xyz="12.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagL_6">
+      <origin xyz="13.8000 0.3000 25.7500" rpy="0.0000 -0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagL_6">
+      <origin xyz="13.8000 0.3000 25.7500" rpy="0.0000 -0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagR_6">
+      <origin xyz="13.8000 -0.3000 25.7500" rpy="0.0000 -0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagR_6">
+      <origin xyz="13.8000 -0.3000 25.7500" rpy="0.0000 -0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_cross_7">
+      <origin xyz="14.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_cross_7">
+      <origin xyz="14.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagL_7">
+      <origin xyz="15.8000 0.3000 25.7500" rpy="0.0000 0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagL_7">
+      <origin xyz="15.8000 0.3000 25.7500" rpy="0.0000 0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagR_7">
+      <origin xyz="15.8000 -0.3000 25.7500" rpy="0.0000 0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagR_7">
+      <origin xyz="15.8000 -0.3000 25.7500" rpy="0.0000 0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_cross_8">
+      <origin xyz="16.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_cross_8">
+      <origin xyz="16.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagL_8">
+      <origin xyz="17.8000 0.3000 25.7500" rpy="0.0000 -0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagL_8">
+      <origin xyz="17.8000 0.3000 25.7500" rpy="0.0000 -0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagR_8">
+      <origin xyz="17.8000 -0.3000 25.7500" rpy="0.0000 -0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagR_8">
+      <origin xyz="17.8000 -0.3000 25.7500" rpy="0.0000 -0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_cross_9">
+      <origin xyz="18.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_cross_9">
+      <origin xyz="18.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagL_9">
+      <origin xyz="19.8000 0.3000 25.7500" rpy="0.0000 0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagL_9">
+      <origin xyz="19.8000 0.3000 25.7500" rpy="0.0000 0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagR_9">
+      <origin xyz="19.8000 -0.3000 25.7500" rpy="0.0000 0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagR_9">
+      <origin xyz="19.8000 -0.3000 25.7500" rpy="0.0000 0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_cross_10">
+      <origin xyz="20.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_cross_10">
+      <origin xyz="20.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagL_10">
+      <origin xyz="21.8000 0.3000 25.7500" rpy="0.0000 -0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagL_10">
+      <origin xyz="21.8000 0.3000 25.7500" rpy="0.0000 -0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagR_10">
+      <origin xyz="21.8000 -0.3000 25.7500" rpy="0.0000 -0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagR_10">
+      <origin xyz="21.8000 -0.3000 25.7500" rpy="0.0000 -0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_cross_11">
+      <origin xyz="22.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_cross_11">
+      <origin xyz="22.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagL_11">
+      <origin xyz="23.8000 0.3000 25.7500" rpy="0.0000 0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagL_11">
+      <origin xyz="23.8000 0.3000 25.7500" rpy="0.0000 0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagR_11">
+      <origin xyz="23.8000 -0.3000 25.7500" rpy="0.0000 0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagR_11">
+      <origin xyz="23.8000 -0.3000 25.7500" rpy="0.0000 0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_cross_12">
+      <origin xyz="24.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_cross_12">
+      <origin xyz="24.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagL_12">
+      <origin xyz="25.8000 0.3000 25.7500" rpy="0.0000 -0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagL_12">
+      <origin xyz="25.8000 0.3000 25.7500" rpy="0.0000 -0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagR_12">
+      <origin xyz="25.8000 -0.3000 25.7500" rpy="0.0000 -0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagR_12">
+      <origin xyz="25.8000 -0.3000 25.7500" rpy="0.0000 -0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_cross_13">
+      <origin xyz="26.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_cross_13">
+      <origin xyz="26.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagL_13">
+      <origin xyz="27.8000 0.3000 25.7500" rpy="0.0000 0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagL_13">
+      <origin xyz="27.8000 0.3000 25.7500" rpy="0.0000 0.5773 0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_diagR_13">
+      <origin xyz="27.8000 -0.3000 25.7500" rpy="0.0000 0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_diagR_13">
+      <origin xyz="27.8000 -0.3000 25.7500" rpy="0.0000 0.5773 -0.2915" />
+      <geometry>
+        <box size="2.4919 0.0800 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_cross_14">
+      <origin xyz="28.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_cross_14">
+      <origin xyz="28.8000 0.0000 25.0400" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.0800 1.2000 0.0800" />
+      </geometry>
+    </collision>
+    <visual name="jib_tip">
+      <origin xyz="29.9500 0.0000 25.3000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.1000 1.2000 0.6000" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="jib_tip">
+      <origin xyz="29.9500 0.0000 25.3000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.1000 1.2000 0.6000" />
+      </geometry>
+    </collision>
+    <visual name="cjib_beam_L">
+      <origin xyz="-6.4000 0.8000 25.2500" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="11.2000 0.2000 0.5000" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="cjib_beam_L">
+      <origin xyz="-6.4000 0.8000 25.2500" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="11.2000 0.2000 0.5000" />
+      </geometry>
+    </collision>
+    <visual name="cjib_beam_R">
+      <origin xyz="-6.4000 -0.8000 25.2500" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="11.2000 0.2000 0.5000" />
+      </geometry>
+      <material name="crane" />
+    </visual>
+    <collision name="cjib_beam_R">
+      <origin xyz="-6.4000 -0.8000 25.2500" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="11.2000 0.2000 0.5000" />
+      </geometry>
+    </collision>
+    <visual name="cjib_deck">
+      <origin xyz="-6.4000 0.0000 25.4250" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="11.2000 1.4000 0.0500" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="cjib_deck">
+      <origin xyz="-6.4000 0.0000 25.4250" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="11.2000 1.4000 0.0500" />
+      </geometry>
+    </collision>
+    <visual name="hoist_winch">
+      <origin xyz="-4.5000 0.0000 25.9250" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="2.0000 1.2000 0.9500" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="hoist_winch">
+      <origin xyz="-4.5000 0.0000 25.9250" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="2.0000 1.2000 0.9500" />
+      </geometry>
+    </collision>
+    <visual name="counterweight">
+      <origin xyz="-10.9000 0.0000 24.1000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="2.2000 2.4000 2.6000" />
+      </geometry>
+      <material name="concrete" />
+    </visual>
+    <collision name="counterweight">
+      <origin xyz="-10.9000 0.0000 24.1000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="2.2000 2.4000 2.6000" />
+      </geometry>
+    </collision>
+    <visual name="tie_jib">
+      <origin xyz="9.7500 0.0000 28.7500" rpy="0.0000 0.2268 0.0000" />
+      <geometry>
+        <box size="20.0125 0.0600 0.0600" />
+      </geometry>
+      <material name="tie" />
+    </visual>
+    <collision name="tie_jib">
+      <origin xyz="9.7500 0.0000 28.7500" rpy="0.0000 0.2268 0.0000" />
+      <geometry>
+        <box size="20.0125 0.0600 0.0600" />
+      </geometry>
+    </collision>
+    <visual name="tie_cjib_L">
+      <origin xyz="-5.5000 0.4000 28.2500" rpy="0.0000 0.4626 3.0690" />
+      <geometry>
+        <box size="12.3244 0.0600 0.0600" />
+      </geometry>
+      <material name="tie" />
+    </visual>
+    <collision name="tie_cjib_L">
+      <origin xyz="-5.5000 0.4000 28.2500" rpy="0.0000 0.4626 3.0690" />
+      <geometry>
+        <box size="12.3244 0.0600 0.0600" />
+      </geometry>
+    </collision>
+    <visual name="tie_cjib_R">
+      <origin xyz="-5.5000 -0.4000 28.2500" rpy="0.0000 0.4626 -3.0690" />
+      <geometry>
+        <box size="12.3244 0.0600 0.0600" />
+      </geometry>
+      <material name="tie" />
+    </visual>
+    <collision name="tie_cjib_R">
+      <origin xyz="-5.5000 -0.4000 28.2500" rpy="0.0000 0.4626 -3.0690" />
+      <geometry>
+        <box size="12.3244 0.0600 0.0600" />
+      </geometry>
+    </collision>
+    <visual name="trolley_frame">
+      <origin xyz="15.7500 0.0000 24.7000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="1.6000 1.5000 0.5000" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="trolley_frame">
+      <origin xyz="15.7500 0.0000 24.7000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="1.6000 1.5000 0.5000" />
+      </geometry>
+    </collision>
+    <visual name="trolley_sheave">
+      <origin xyz="15.7500 0.0000 24.3000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.6000 0.2000 0.3000" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="trolley_sheave">
+      <origin xyz="15.7500 0.0000 24.3000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.6000 0.2000 0.3000" />
+      </geometry>
+    </collision>
+    <visual name="hook_block">
+      <origin xyz="15.7500 0.0000 24.6000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.7000 0.5000 0.8000" />
+      </geometry>
+      <material name="hook" />
+    </visual>
+    <collision name="hook_block">
+      <origin xyz="15.7500 0.0000 24.6000" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.7000 0.5000 0.8000" />
+      </geometry>
+    </collision>
+    <visual name="hook_shank">
+      <origin xyz="15.7500 0.0000 24.0500" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.1200 0.1200 0.3000" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="hook_shank">
+      <origin xyz="15.7500 0.0000 24.0500" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.1200 0.1200 0.3000" />
+      </geometry>
+    </collision>
+    <visual name="hook_bottom">
+      <origin xyz="15.6550 0.0000 23.8500" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.3100 0.1200 0.1000" />
+      </geometry>
+      <material name="steel" />
+    </visual>
+    <collision name="hook_bottom">
+      <origin xyz="15.6550 0.0000 23.8500" rpy="0.0000 0.0000 0.0000" />
+      <geometry>
+        <box size="0.3100 0.1200 0.1000" />
+      </geometry>
+    </collision>
+  </link>
+</robot>

@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!--
+  Purely visual dark-gray floor tile. No <collision> tag -- this actor is built with
+  col_filter=2 (non-collidable) in the Python code, the same convention already used for
+  the rebar-grid mesh in this file, so it never touches the humanoid regardless.
+  It's just a thin plate that sits a hair above the real physics ground plane
+  (see _build_ground_visual) to visually cover the default checkerboard.
+-->
+<robot name="ground_visual">
+  <link name="ground_visual_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <!-- 50 m x 50 m footprint, paper-thin -- adjust the footprint if your envs
+             are spaced further apart than this covers -->
+        <box size="50 50 0.01"/>
+      </geometry>
+      <material name="dark_gray">
+        <color rgba="0.3 0.3 0.3 1.0"/>
+      </material>
+    </visual>
+    <inertial>
+      <mass value="0"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="1" ixy="0" ixz="0" iyy="1" iyz="0" izz="1"/>
+    </inertial>
+  </link>
+</robot>

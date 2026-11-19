@@ -1,0 +1,319 @@
+<?xml version="1.0"?>
+<robot name="rebar_slab_grid_7x7_15M_350">
+
+  <material name="rebar_steel">
+    <color rgba="0.35 0.35 0.35 1.0"/>
+  </material>
+
+  <link name="rebar_slab_grid_link">
+
+    <!-- ===================== VISUAL ONLY: two-way rebar grid, single flat layer ===================== -->
+    <!-- Pivot: centered in X and Y, at height z=0.0 -->
+    <!-- 21 bars running along X (length=7.0m), spaced along Y -->
+    <!-- 21 bars running along Y (length=7.0m), spaced along X -->
+    <!-- NO COLLISION GEOMETRY -- visual only, per request -->
+    <visual>
+      <origin xyz="0 -3.5000 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -3.1500 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -2.8000 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -2.4500 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -2.1000 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -1.7500 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -1.4000 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -1.0500 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.7000 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.3500 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0.0000 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0.3500 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0.7000 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0 1.0500 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0 1.4000 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0 1.7500 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0 2.1000 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0 2.4500 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0 2.8000 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0 3.1500 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0 3.5000 0.0000" rpy="0 1.5708 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="-3.5000 0 0.0000" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="-3.1500 0 0.0000" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="-2.8000 0 0.0000" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="-2.4500 0 0.0000" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="-2.1000 0 0.0000" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="-1.7500 0 0.0000" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="-1.4000 0 0.0000" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="-1.0500 0 0.0000" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.7000 0 0.0000" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.3500 0 0.0000" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0.0000 0 0.0000" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0.3500 0 0.0000" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="0.7000 0 0.0000" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="1.0500 0 0.0000" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="1.4000 0 0.0000" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="1.7500 0 0.0000" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="2.1000 0 0.0000" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="2.4500 0 0.0000" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="2.8000 0 0.0000" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="3.1500 0 0.0000" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+    <visual>
+      <origin xyz="3.5000 0 0.0000" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="7.0"/>
+      </geometry>
+      <material name="rebar_steel"/>
+    </visual>
+
+    <!-- ===================== INERTIAL (minimal, required for URDF validity) ===================== -->
+    <inertial>
+      <origin xyz="0 0 0.0000" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="1.0" ixy="0.0" ixz="0.0" iyy="1.0" iyz="0.0" izz="1.0"/>
+    </inertial>
+
+  </link>
+
+</robot>

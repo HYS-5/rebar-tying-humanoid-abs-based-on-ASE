@@ -37,22 +37,6 @@ LICENSE.txt  CONTRIBUTIONS.md  CITATION.cff  requirements.txt
 
 ---
 
-## Installation
-
-Tested with Python 3.8.19, PyTorch 1.8.1, Isaac Gym Preview 4 (1.0rc4) and an NVIDIA RTX A6000 GPU on Ubuntu <!-- TODO: Ubuntu version -->.
-
-1. **Install Isaac Gym Preview 4.** Download it from [NVIDIA](https://developer.nvidia.com/isaac-gym) and follow its installation guide. Isaac Gym is not included in this repository.
-2. **Clone this repository and install the dependencies:**
-   ```bash
-   git clone https://github.com/HYS-5/rebar-tying-humanoid-abs.git
-   cd rebar-tying-humanoid-abs
-   pip install -r requirements.txt
-   ```
-3. **Download the trained models** from the [Releases page](https://github.com/HYS-5/rebar-tying-humanoid-abs/releases) and put the `.pth` files in `construction_abs/checkpoints/`.
-
-All commands below are run from the repository root.
-
----
 
 ## Trained models
 

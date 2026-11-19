@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this repository, please cite the paper below and ASE, which this work is built on."
 title: "Humanoid Rebar-Tying Agents for Construction Agent-Based Simulation"
 type: software
-repository-code: "https://github.com/HYS-5/rebar-tying-humanoid-abs"
-license-url: "https://github.com/HYS-5/rebar-tying-humanoid-abs/blob/main/LICENSE.txt"
+repository-code: "https://github.com/HYS-5/rebar-tying-humanoid-abs-based-on-ASE"
+license-url: "https://github.com/HYS-5/rebar-tying-humanoid-abs-based-on-ASE/blob/main/LICENSE.txt"
 authors:
   # TODO: replace with the paper's authors, in order
   - family-names: "TODO"

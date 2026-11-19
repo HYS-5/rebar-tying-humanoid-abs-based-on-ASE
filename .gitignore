@@ -13,3 +13,12 @@ wandb/
 checkpoints/
 *.pth
 .ipynb_checkpoints/
+
+# PyCharm / macOS
+.idea/
+.DS_Store
+
+# Local training and simulation outputs (shared via Zenodo/Releases, not git)
+construction_abs/training_output/
+construction_abs/ABS_output/
+construction_abs/log/
